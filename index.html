@@ -1,0 +1,186 @@
+<!doctype html>
+<meta charset="utf-8"><script src="/giochi-junior/ej.js"></script><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torri rotolanti</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#9fd8ef;font-family:"Segoe Print","Segoe UI",sans-serif;user-select:none}
+canvas{display:block;touch-action:none}
+#liv{position:fixed;left:0;right:0;top:14px;display:flex;gap:12px;justify-content:center;pointer-events:none}
+.l{width:46px;height:52px;line-height:52px;text-align:center;font-size:26px;font-weight:700;color:#3a2a1a;background:#fff7e3;box-shadow:3px 4px 0 #0003}
+.l.ora{background:#ffc300}.l.fatto{background:#7ccf6a}
+button{position:fixed;border:4px solid #2C2C2C;background:#f3dfb6;cursor:pointer;box-shadow:5px 6px 0 #0003;padding:0}
+#muto{right:18px;top:14px;width:62px;height:62px;border-radius:14px}
+#avanti{left:50%;top:46%;transform:translate(-50%,-50%);width:190px;height:150px;border-radius:30px;background:#ffc300;animation:luce 1.4s infinite}
+#avanti[hidden]{display:none}
+@keyframes luce{50%{box-shadow:0 0 0 16px #fff9,0 0 50px 20px #fff2b0}}
+#mano{position:fixed;width:90px;height:110px;pointer-events:none;left:0;top:0;transition:left .8s,top .8s,transform .15s;display:none}
+#premio{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);display:none}
+</style>
+<div id="liv"></div>
+<button id="muto" aria-label="musica"><svg viewBox="0 0 60 60"><path d="M10 23h9l13-11v36L19 37h-9z" fill="#2C2C2C"/><path id="onde" d="M39 20q9 10 0 20M45 13q16 17 0 34" stroke="#2C2C2C" stroke-width="4" fill="none"/><path id="barra" d="M38 22l16 16M54 22L38 38" stroke="#d62828" stroke-width="5" style="display:none"/></svg></button>
+<button id="avanti" aria-label="avanti"><svg viewBox="0 0 100 70" width="130"><path d="M8 24h48V6l38 29-38 29V46H8z" fill="#2C2C2C"/></svg></button>
+<svg id="mano" viewBox="0 0 90 110"><path d="M30 8q9-8 16 2v40l6-4q9-3 11 7 11-4 12 8 11-1 10 11l-4 22q-3 12-14 13H44q-9-1-15-10L8 66q-4-12 8-12l14 12z" fill="#fff" stroke="#2C2C2C" stroke-width="5" stroke-linejoin="round"/></svg>
+<svg id="premio" viewBox="0 0 200 240" width="300"><path d="M60 0h30l20 90H80zM140 0h-30L90 90h30z" fill="#e2463c" stroke="#2C2C2C" stroke-width="4"/><circle cx="100" cy="150" r="82" fill="#ffc300" stroke="#2C2C2C" stroke-width="6"/><path d="M52 190v-76h32v76zM88 190v-52h32v52zM124 190v-28h30v28z" fill="#c8985f" stroke="#2C2C2C" stroke-width="4"/><path d="M60 110l92 48" stroke="#2C2C2C" stroke-width="5" stroke-dasharray="8 7" fill="none"/><circle cx="68" cy="100" r="15" fill="#b9c9e6" stroke="#2C2C2C" stroke-width="4"/></svg>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=q=>document.querySelector(q);
+/* ---------- audio: niente voci; effetti già registrati, rotolio e gong sintetici di ripiego ---------- */
+let muto=false,ac=null;
+const musica=new Audio('suoni/musica.mp3');musica.loop=true;musica.volume=.22;
+function suono(n,v=.8){if(muto)return;const a=new Audio('suoni/'+n+'.mp3');a.volume=v;a.play().catch(()=>{})}
+function nota(f,durata,tipo='sine',vol=.18,fine=f){if(muto||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=tipo;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(fine,t+durata);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+durata);o.connect(g).connect(ac.destination);o.start();o.stop(t+durata)}
+const gongSuono=()=>[196,293,415,587].forEach((f,i)=>nota(f,2-i*.35,'sine',.22-i*.04));
+$('#muto').onclick=()=>{muto=!muto;$('#barra').style.display=muto?'':'none';$('#onde').style.display=muto?'none':'';muto?musica.pause():musica.play().catch(()=>{})};
+/* ---------- scena di cartone (stessa di genera-torri-cartone.py) ---------- */
+let seme=7;const rnd=()=>(seme=(seme*16807)%2147483647)/2147483647;
+function tex(base,righe){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);
+ for(let i=0;i<2600;i++){g.fillStyle=rnd()<.5?'rgba(90,55,20,.13)':'rgba(255,240,210,.16)';g.fillRect(rnd()*256,rnd()*256,1+rnd()*3,1)}
+ if(righe)for(let x=0;x<256;x+=16){g.fillStyle='rgba(80,50,20,.10)';g.fillRect(x,0,5,256)}
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
+const car=new T.MeshStandardMaterial({map:tex('#c8985f'),roughness:1}),onda=new T.MeshStandardMaterial({map:tex('#b9874f',1),roughness:1});
+const carte={};const carta=c=>carte[c]||=new T.MeshStandardMaterial({map:tex(c),roughness:.95,side:T.DoubleSide});
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;document.body.prepend(R.domElement);
+const S=new T.Scene();S.background=new T.Color('#9fd8ef');
+const cam=new T.OrthographicCamera(-8,8,6,-6,.1,100);cam.position.set(4,12,14);cam.lookAt(0,1,1.4);
+function misura(){const a=innerWidth/innerHeight,h=Math.max(4.7,5.6/a);Object.assign(cam,{left:-h*a,right:h*a,top:h,bottom:-h});cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)}
+addEventListener('resize',misura);misura();
+S.add(new T.HemisphereLight('#fff6e8','#8a6a48',1.7));const sole=new T.DirectionalLight('#fff1d6',2.2);sole.position.set(-6,12,7);sole.castShadow=true;sole.shadow.mapSize.set(1024,1024);Object.assign(sole.shadow.camera,{left:-12,right:12,top:12,bottom:-12});S.add(sole);
+const add=(g,m,x,y,z,p=S)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const B=(w,h,d,m,x,y,z,p)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,p);
+const P=1.7,pos=(i,j)=>[(i-1.5)*P,(j-1.5)*P],H=.78,COL=['','#9a9a9a','#a763c4','#ef8f2f','#6dbb45'];
+B(7.4,.35,7.4,onda,0,-.18,0);const caselle=new T.InstancedMesh(new T.BoxGeometry(1.45,.04,1.45),car,16),mx=new T.Matrix4();caselle.receiveShadow=true;S.add(caselle);
+for(let i=0;i<4;i++)for(let j=0;j<4;j++){const [x,z]=pos(i,j);caselle.setMatrixAt(i*4+j,mx.makeTranslation(x,.02,z))}
+const ZV=4.75;B(5.4,.2,1.8,onda,0,-.1,ZV);
+const DIRS=[[1,0],[0,-1],[-1,0],[0,1]];
+function torre(h,dir){const g=new T.Group(),c=COL[h];
+ for(let k=0;k<h;k++){const y=k*H+H/2,w=1.12-(k%2)*.04,b=new T.Group();b.position.y=y;b.rotation.y=(rnd()-.5)*.07;g.add(b);B(w,H-.02,w,car,0,0,0,b);B(w+.02,.2,w+.02,carta(c),0,-.17,0,b)}
+ const s=new T.Group(),i=new T.Group();s.add(i);g.add(s);i.rotation.x=.27;
+ const t=add(new T.CylinderGeometry(.33,.33,1.45,24,1,true,-Math.PI/2,Math.PI),carta(c),0,0,0,i);t.rotation.x=Math.PI/2;
+ for(const e of[-.72,.72])add(new T.TorusGeometry(.33,.035,8,20,Math.PI),car,0,0,e,i).rotation.z=Math.PI;
+ const p=add(new T.ConeGeometry(.3,.5,3),carta(c),0,.1,.98,i);p.rotation.x=Math.PI/2;
+ g.userData={h,dir:0,s};gira(g,dir);S.add(g);return g}
+function gira(g,d){const {h,s}=g.userData,[dx,dz]=DIRS[d];g.userData.dir=d;s.position.set(dx*.18,h*H+.2,dz*.18);s.rotation.y=Math.atan2(dx,dz)}
+const gong=new T.Group();S.add(gong);
+{for(const e of[-.62,.62])add(new T.CylinderGeometry(.08,.08,1.5,12),carta('#e2463c'),e,.75,0,gong);B(1.45,.14,.14,car,0,1.52,0,gong);
+ const met=new T.MeshStandardMaterial({color:'#e8c24a',metalness:.6,roughness:.3});const d=new T.Group();d.position.y=.82;gong.add(d);gong.userData.d=d;
+ add(new T.CylinderGeometry(.52,.52,.12,36),met,0,0,0,d).rotation.x=Math.PI/2;add(new T.TorusGeometry(.34,.035,10,36),met,0,0,.07,d);add(new T.SphereGeometry(.14,18,14),carta('#e2463c'),0,0,.12,d)}
+const biglia=new T.Group();S.add(biglia);
+{add(new T.SphereGeometry(.36,32,24),new T.MeshStandardMaterial({color:'#b9c9e6',metalness:.5,roughness:.25}),0,0,0,biglia);
+ const bianco=new T.MeshStandardMaterial({color:'#fff'}),nero=new T.MeshStandardMaterial({color:'#111'});
+ for(const e of[-.14,.14]){add(new T.SphereGeometry(.13,18,14),bianco,e,.12,.31,biglia);add(new T.SphereGeometry(.062,12,10),nero,e+.02,.1,.43,biglia)}
+ add(new T.TorusGeometry(.12,.028,8,18,Math.PI),nero,0,-.1,.35,biglia).rotation.z=Math.PI}
+/* le cose ferme non ricalcolano la posizione a ogni fotogramma */
+S.children.filter(o=>o.isMesh).forEach(o=>{o.matrixAutoUpdate=false;o.updateMatrix()});
+const anello=add(new T.TorusGeometry(.6,.07,10,40),new T.MeshBasicMaterial({color:'#fff2b0'}),0,0,0);anello.castShadow=false;anello.visible=false;
+function tratteggio(color){const l=new T.Group();for(let k=0;k<16;k++){const lato=k>>2,t=-.52+(k%4)*.34+.05,m=add(new T.BoxGeometry(lato%2?.07:.2,.06,lato%2?.2:.07),new T.MeshBasicMaterial({color}),0,0,0,l);m.position.set(lato%2?(lato==1?.62:-.62):t,.08,lato%2?t:(lato?.62:-.62));m.castShadow=false}S.add(l);return l}
+function punto(){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.font='900 110px Segoe UI';q.textAlign='center';q.fillStyle='#c2128f';q.fillText('?',64,104);return new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}))}
+/* ---------- livelli (1, 6 e 11 del PDF) ---------- col,riga,altezza,direzione 0=destra 1=su 2=sinistra 3=giù */
+const TUTORIAL={fisse:[[1,3,2,1]],posti:[[1,2,1,1]],gong:[1,1],partenza:0,vassoio:[1]};
+const LIVELLI=[
+ {fisse:[[0,1,3,0],[1,1,2,0]],posti:[[2,1,1,0]],gong:[3,1],vassoio:[1]},
+ {fisse:[[0,3,4,0],[1,3,3,0],[2,2,1,1],[3,0,3,1]],posti:[[2,3,2,1]],gong:[2,1],vassoio:[2]},
+ {fisse:[[1,3,4,0],[2,2,2,1],[3,3,3,2]],posti:[[2,3,3,1],[2,1,1,0]],gong:[3,1],vassoio:[3,1]}];
+let liv=null,n=-1,pezzi=[],segni=[],occupato=true,tutorial=false,errore=null;
+const cella=(i,j)=>pezzi.find(p=>p.userData.cella&&p.userData.cella[0]==i&&p.userData.cella[1]==j);
+function metti(p,i,j){const [x,z]=pos(i,j);p.userData.cella=[i,j];p.position.set(x,0,z)}
+function aCasa(p){p.userData.cella=null;p.position.set(...p.userData.casa)}
+function cima(p){const [x,z]=pos(...p.userData.cella);return new T.Vector3(x,p.userData.h*H+.72,z)}
+function carica(l){liv=l;for(const p of pezzi)S.remove(p);for(const s of segni)S.remove(s);pezzi=[];segni=[];errore=null;
+ for(const [i,j,h,d] of l.fisse){const p=torre(h,d);p.userData.fissa=true;metti(p,i,j);pezzi.push(p)}
+ l.vassoio.forEach((h,k)=>{const p=torre(h,0);p.userData.casa=[(k-(l.vassoio.length-1)/2)*2.2,0,ZV];aCasa(p);pezzi.push(p)});
+ for(const [i,j] of l.posti){const [x,z]=pos(i,j),t=tratteggio('#c2128f'),q=punto();t.position.set(x,0,z);q.position.set(x,.75,z);q.userData.c=[i,j];segni.push(t,q);S.add(q)}
+ const [gx,gz]=pos(...l.gong);gong.position.set(gx,0,gz);biglia.position.copy(cima(pezzi[l.partenza||0]));biglia.rotation.set(0,.4,0);biglia.scale.set(1,1,1);
+ ultimo=performance.now();scopo();
+ document.querySelectorAll('.l').forEach((e,k)=>e.className='l'+(k<n?' fatto':k==n?' ora':''))}
+/* ---------- animazioni ---------- */
+let ultimo=0,suggerendo=false,mostraGong=0;
+function scopo(){mostraGong=performance.now()+2600;[392,587].forEach(f=>nota(f,.9,'sine',.12))}
+const anim=[];const vai=(durata,f)=>new Promise(ok=>anim.push({t0:performance.now(),durata,f,ok}));
+const attesa=ms=>vai(ms,()=>{});
+const volo=(a,b,ms,alto=0)=>vai(ms,k=>{biglia.position.lerpVectors(a,b,k);biglia.position.y+=Math.sin(k*Math.PI)*alto;biglia.rotation.z=-k*6.28*Math.sign(b.x-a.x||1)});
+function rosso(i,j){const t=tratteggio('#d62828'),[x,z]=i<0||i>3||j<0||j>3?[(i-1.5)*P,(j-1.5)*P]:pos(i,j);t.position.set(x,.1,z);segni.push(t)}
+const coriandoli=[];const cq=new T.BoxGeometry(.13,.13,.03),cm=['#e2463c','#ffc300','#3fa9e0','#6dbb45','#a763c4'].map(c=>new T.MeshBasicMaterial({color:c}));
+function festa(quanti,da){for(let k=0;k<quanti;k++){const m=new T.Mesh(cq,cm[k%5]);m.position.copy(da);m.userData.v=[(Math.random()-.5)*7,4+Math.random()*6,(Math.random()-.5)*7];S.add(m);coriandoli.push(m)}}
+async function rotola(){occupato=true;anello.visible=false;let p=pezzi[liv.partenza||0];
+ for(let passi=0;passi<8;passi++){
+  const {h,dir,cella:[i,j]}=p.userData,[dx,dz]=DIRS[dir],a=i+dx,b=j+dz,da=cima(p);
+  nota(180+h*60,.45,'triangle',.2,120+h*30);
+  const bordo=da.clone().add(new T.Vector3(dx*.75,-.35,dz*.75));await volo(da,bordo,420);
+  if(a==liv.gong[0]&&b==liv.gong[1]){ const g=new T.Vector3(gong.position.x-dx*.3,.82,gong.position.z-dz*.3+(dz<0?.35:0));
+   if(h==1){await volo(bordo,g,300);await vittoria(g);return}
+   rosso(a,b);await volo(bordo,new T.Vector3(g.x+dx*3,.36,g.z+dz*3),800,2.5);return sbagliato('boom2')}
+  const q=a>=0&&a<4&&b>=0&&b<4?cella(a,b):null;
+  if(q&&q.userData.h==h-1){await volo(bordo,cima(q),330,.25);p=q;continue}
+  if(!q){rosso(a,b);await volo(bordo,new T.Vector3((a-1.5)*P,.36,(b-1.5)*P),550,.5);biglia.scale.set(1.35,.55,1.35);return sbagliato('boom1')}
+  rosso(a,b);const [qx,qz]=pos(a,b),muro=new T.Vector3(qx-dx*.8,Math.min(bordo.y,q.userData.h*H),qz-dz*.8);
+  await volo(bordo,muro,250);await volo(muro,new T.Vector3(da.x,da.y,da.z),600,1);return sbagliato('boom3')}
+}
+async function sbagliato(n){suono(n,.6);nota(320,.7,'sawtooth',.12,70);await attesa(2200);ultimo=performance.now()-3000;
+ for(const s of segni.splice(liv.posti.length*2))S.remove(s);
+ for(const p of pezzi)if(!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir)){aCasa(p);gira(p,0)}
+ biglia.scale.set(1,1,1);biglia.position.copy(cima(pezzi[liv.partenza||0]));occupato=false}
+async function vittoria(g){gongSuono();suono('applauso1',.7);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>1)suono('coro1',.7);if(forza>2)suono('boom1',.5);
+ const base=pezzi.map(p=>p.position.y);
+ await vai(2200+forza*300,k=>{gong.userData.d.rotation.x=Math.sin(k*40)*.5*(1-k);biglia.position.y=g.y+Math.abs(Math.sin(k*12))*(.5+forza*.2);biglia.rotation.y=k*12*forza;
+  if(forza>1)pezzi.forEach((p,i)=>{if(p.userData.cella)p.position.y=base[i]+Math.abs(Math.sin(k*14+i))*.35*(forza-1)*(1-k)})});
+ gong.userData.d.rotation.x=0;
+ if(tutorial){tutorial=false;n=0;carica(LIVELLI[0]);occupato=false;return}
+ if(n==LIVELLI.length-1)document.querySelectorAll('.l').forEach(e=>e.className='l fatto');
+ $('#avanti').hidden=false}
+/* ---------- mani del bambino ---------- */
+const ray=new T.Raycaster(),mouse=new T.Vector2(),suolo=new T.Plane(new T.Vector3(0,1,0),0);
+function raggio(e){mouse.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(mouse,cam)}
+const colpito=o=>ray.intersectObject(o,true).length>0;
+let preso=null,mosso=false,inizio=null,prima=null;
+R.domElement.addEventListener('pointerdown',e=>{if(occupato)return;ultimo=performance.now();$('#mano').style.display='none';mostraGong=0;raggio(e);
+ if(colpito(biglia)){if(pezzi.filter(p=>!p.userData.fissa&&p.userData.cella).length==liv.posti.length)rotola();else nota(200,.2,'square',.08);return}
+ const h=ray.intersectObjects(pezzi.filter(p=>!p.userData.fissa),true)[0];if(!h)return;
+ let o=h.object;while(!pezzi.includes(o))o=o.parent;preso=o;mosso=false;inizio=[e.clientX,e.clientY];prima=o.userData.cella;R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointermove',e=>{if(!preso)return;if(!mosso&&Math.hypot(e.clientX-inizio[0],e.clientY-inizio[1])<9)return;mosso=true;raggio(e);
+ const v=ray.ray.intersectPlane(suolo,new T.Vector3());if(v){preso.userData.cella=null;preso.position.set(v.x,.6,v.z)}});
+addEventListener('pointerup',()=>{ultimo=performance.now();if(!preso)return;const p=preso;preso=null;
+ if(!mosso){if(p.userData.cella){gira(p,(p.userData.dir+1)%4);nota(500,.12,'square',.1,800)}else nota(300,.1,'sine',.15);return}
+ const i=Math.round(p.position.x/P+1.5),j=Math.round(p.position.z/P+1.5);
+ if(i>=0&&i<4&&j>=0&&j<4&&!cella(i,j)&&!(i==liv.gong[0]&&j==liv.gong[1])){metti(p,i,j);nota(160,.18,'sine',.3,90)}else{aCasa(p);nota(250,.2,'sine',.12,120)}});
+/* ---------- tutorial: il guanto risolve un esempio diverso ---------- */
+const schermo=v=>{const q=v.clone().project(cam);return[(q.x+1)/2*innerWidth,(1-q.y)/2*innerHeight]};
+function mano(v,ms=800){const [x,y]=schermo(v),m=$('#mano');m.style.display='block';m.style.left=(x-35)+'px';m.style.top=(y-6)+'px';return attesa(ms+150)}
+const tocco=async()=>{const m=$('#mano');m.style.transform='scale(.75)';nota(600,.1,'square',.1);await attesa(220);m.style.transform='';await attesa(300)};
+async function mostra(){tutorial=true;occupato=true;n=-1;carica(TUTORIAL);const p=pezzi[pezzi.length-1],[i,j]=TUTORIAL.posti[0],[x,z]=pos(i,j);
+ await attesa(900);await mano(p.position.clone().setY(.8));await tocco();
+ const a=p.position.clone(),b=new T.Vector3(x,0,z);$('#mano').style.transition='none';
+ await vai(1300,k=>{p.position.lerpVectors(a,b,k);p.position.y=Math.sin(k*Math.PI)*1.5;mano(p.position.clone().setY(p.position.y+.8),0)});$('#mano').style.transition='';metti(p,i,j);nota(160,.18,'sine',.3,90);await attesa(600);
+ for(let d=1;d<=TUTORIAL.posti[0][3];d++){await mano(p.position.clone().setY(.8),300);await tocco();gira(p,d);nota(500,.12,'square',.1,800);await attesa(400)}
+ await mano(biglia.position);await tocco();$('#mano').style.display='none';rotola()}
+/* se il bambino si ferma, il guanto rifà il gesto (mai la direzione giusta) */
+async function suggerisci(){suggerendo=true;const m=$('#mano'),libero=pezzi.find(p=>!p.userData.fissa&&!p.userData.cella),posto=liv.posti.find(([i,j])=>!cella(i,j));
+ const da=ultimo;const fermo=()=>ultimo==da&&!occupato;
+ if(libero&&posto){const [x,z]=pos(posto[0],posto[1]);await mano(libero.position.clone().setY(.8),500);if(fermo())await tocco();if(fermo())await mano(new T.Vector3(x,.3,z),1100);if(fermo())await attesa(600)}
+ else{await mano(biglia.position,500);if(fermo())await tocco()}
+ m.style.display='none';ultimo=performance.now();suggerendo=false}
+/* ---------- avvio e ciclo ---------- */
+LIVELLI.forEach((_,k)=>$('#liv').insertAdjacentHTML('beforeend',`<div class="l">${k+1}</div>`));
+$('#avanti').onclick=()=>{$('#avanti').hidden=true;
+ if(!ac){ac=new AudioContext();if(!muto)musica.play().catch(()=>{});mostra();return}
+ if($('#premio').style.display=='block'){$('#premio').style.display='none';n=-1;mostra();return}
+ if(n==LIVELLI.length-1){$('#premio').style.display='block';suono('coro1');suono('applauso1');festa(150,new T.Vector3(0,3,0));setTimeout(()=>{$('#avanti').style.top='88%';$('#avanti').hidden=false},4000);return}
+ n++;carica(LIVELLI[n]);occupato=false};
+carica(TUTORIAL);
+let t0=performance.now();
+const ciclo=t=>{const dt=Math.min((t-t0)/1000,.05);t0=t;
+ for(let k=anim.length-1;k>=0;k--){const a=anim[k],q=Math.min((performance.now()-a.t0)/a.durata,1);a.f(q);if(q==1){anim.splice(k,1);a.ok()}}
+ for(let k=coriandoli.length-1;k>=0;k--){const c=coriandoli[k],v=c.userData.v;v[1]-=12*dt;c.position.x+=v[0]*dt;c.position.y+=v[1]*dt;c.position.z+=v[2]*dt;c.rotation.x+=dt*8;c.rotation.y+=dt*5;if(c.position.y<-1){S.remove(c);coriandoli.splice(k,1)}}
+ /* luce solo sul passo obbligato: la biglia quando tutte le torri sono al loro posto */
+ const pronta=liv&&!occupato&&pezzi.filter(p=>!p.userData.fissa&&p.userData.cella).length==liv.posti.length;
+ anello.visible=pronta;if(pronta){anello.position.copy(biglia.position);anello.quaternion.copy(cam.quaternion);anello.scale.setScalar(1+Math.sin(t/180)*.12)}
+ for(const s of segni)if(s.userData.c){s.visible=!cella(...s.userData.c);s.scale.setScalar(1+Math.abs(Math.sin(t/260))*.45)}
+ for(const p of pezzi)if(!p.userData.fissa&&!p.userData.cella&&p!==preso)p.position.y=Math.abs(Math.sin(t/260))*.25;
+ if(performance.now()<mostraGong){anello.visible=true;anello.position.set(gong.position.x,.85,gong.position.z);anello.quaternion.copy(cam.quaternion);anello.scale.setScalar(1.3+Math.sin(t/120)*.25);gong.userData.d.rotation.x=Math.sin(t/110)*.3}
+ if(!occupato&&!preso&&!suggerendo&&!tutorial&&performance.now()-ultimo>7000)suggerisci();
+  R.render(S,cam)};
+R.compileAsync(S,cam).finally(()=>R.setAnimationLoop(ciclo));
+/* pagina nascosta: il disegno si ferma */
+document.addEventListener('visibilitychange',()=>{R.setAnimationLoop(document.hidden?null:ciclo);document.hidden?musica.pause():(ac&&!muto&&musica.play().catch(()=>{}))});
+window.prova={get stato(){return{n,occupato,tutorial,avanti:!$('#avanti').hidden}},
+ risolvi(){liv.posti.forEach(([i,j,h,d])=>{const p=pezzi.find(p=>!p.userData.fissa&&!p.userData.cella&&p.userData.h==h);metti(p,i,j);gira(p,d)})},
+ sbaglia(){const [i,j,h]=liv.posti[0],p=pezzi.find(p=>!p.userData.fissa&&p.userData.h==h);metti(p,i,j);gira(p,2)},
+ dove(){return{biglia:schermo(biglia.position),pezzo:schermo((pezzi.find(p=>!p.userData.fissa&&!p.userData.cella)||biglia).position.clone().setY(.5)),posto:schermo(new T.Vector3(pos(...liv.posti[0])[0],0,pos(...liv.posti[0])[1]))}},rotola};
+</script>
