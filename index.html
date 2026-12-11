@@ -4,10 +4,10 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#9fd8ef;font-family:"Segoe Print","Segoe UI",sans-serif;user-select:none}
 canvas{display:block;touch-action:none}
 #intro[hidden]{display:none}
-#avanti.basso{top:84%}
-.s{width:52px;height:52px;background:#fff7e3;box-shadow:3px 4px 0 #0003;display:grid;place-items:center}.s.ora{background:#ffc300}.s.fatto{background:#7ccf6a}.s svg{width:40px;height:40px}.vuoto{width:20px}
-#liv{position:fixed;left:0;right:0;top:14px;display:flex;gap:12px;justify-content:center;pointer-events:none}
-.l{width:46px;height:52px;line-height:52px;text-align:center;font-size:26px;font-weight:700;color:#3a2a1a;background:#fff7e3;box-shadow:3px 4px 0 #0003}
+#avanti.basso{top:84%}#avanti.lato{left:9%;top:84%;width:130px;height:100px}#avanti.lato svg{width:90px}
+.s{width:46px;height:46px;margin-left:10px;background:#fff7e3;box-shadow:3px 4px 0 #0003;display:grid;place-items:center}.s.ora{background:#ffc300}.s.fatto{background:#7ccf6a}.s svg{width:36px;height:36px}.vuoto{width:20px}
+#liv{position:fixed;left:0;right:0;top:14px;display:flex;gap:6px;justify-content:center;pointer-events:none}
+.l{width:36px;height:46px;line-height:46px;align-self:center;text-align:center;font-size:21px;font-weight:700;color:#3a2a1a;background:#fff7e3;box-shadow:3px 4px 0 #0003}
 .l.ora{background:#ffc300}.l.fatto{background:#7ccf6a}
 button{position:fixed;border:4px solid #2C2C2C;background:#f3dfb6;cursor:pointer;box-shadow:5px 6px 0 #0003;padding:0}
 #muto{right:18px;top:14px;width:62px;height:62px;border-radius:14px}
@@ -58,7 +58,7 @@ addEventListener('resize',misura);misura();
 S.add(new T.HemisphereLight('#fff6e8','#8a6a48',1.7));const sole=new T.DirectionalLight('#fff1d6',2.2);sole.position.set(-6,12,7);sole.castShadow=true;sole.shadow.mapSize.set(1024,1024);Object.assign(sole.shadow.camera,{left:-12,right:12,top:12,bottom:-12});S.add(sole);
 const add=(g,m,x,y,z,p=S)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const B=(w,h,d,m,x,y,z,p)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,p);
-const P=1.7,pos=(i,j)=>[(i-1.5)*P,(j-1.5)*P],H=.78,COL=['','#9a9a9a','#a763c4','#ef8f2f','#6dbb45'];
+const P=1.7,pos=(i,j)=>[(i-1.5)*P,(j-1.5)*P],H=.78,COL=['','#9a9a9a','#a763c4','#ef8f2f','#6dbb45','#2fb6a8','#e2463c'];
 B(7.4,.35,7.4,onda,0,-.18,0);const caselle=new T.InstancedMesh(new T.BoxGeometry(1.45,.04,1.45),car,16),mx=new T.Matrix4();caselle.receiveShadow=true;S.add(caselle);
 for(let i=0;i<4;i++)for(let j=0;j<4;j++){const [x,z]=pos(i,j);caselle.setMatrixAt(i*4+j,mx.makeTranslation(x,.02,z))}
 const ZV=4.75;B(5.4,.2,1.8,onda,0,-.1,ZV);
@@ -84,32 +84,30 @@ const biglia=new T.Group();S.add(biglia);
 S.children.filter(o=>o.isMesh).forEach(o=>{o.matrixAutoUpdate=false;o.updateMatrix()});
 const anello=add(new T.TorusGeometry(.6,.07,10,40),new T.MeshBasicMaterial({color:'#fff2b0'}),0,0,0);anello.castShadow=false;anello.visible=false;
 function tratteggio(color){const l=new T.Group();for(let k=0;k<16;k++){const lato=k>>2,t=-.52+(k%4)*.34+.05,m=add(new T.BoxGeometry(lato%2?.07:.2,.06,lato%2?.2:.07),new T.MeshBasicMaterial({color}),0,0,0,l);m.position.set(lato%2?(lato==1?.62:-.62):t,.08,lato%2?t:(lato?.62:-.62));m.castShadow=false}S.add(l);return l}
-function punto(){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.font='900 110px Segoe UI';q.textAlign='center';q.fillStyle='#c2128f';q.fillText('?',64,104);return new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}))}
+function punto(){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.font='900 110px Segoe UI';q.textAlign='center';q.fillStyle='#c2128f';q.fillText('?',64,104);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.renderOrder=9;return s}
 /* ---------- livelli (1, 6 e 11 del PDF) ---------- col,riga,altezza,direzione 0=destra 1=su 2=sinistra 3=giù */
 const TUTORIAL={fisse:[[1,3,2,1]],posti:[[1,2,1,1]],gong:[1,1],partenza:0,vassoio:[1]};
-const LIVELLI=[
- {fisse:[[0,1,3,0],[1,1,2,0]],posti:[[2,1,1,0]],gong:[3,1],vassoio:[1]},
- {fisse:[[0,3,4,0],[1,3,3,0],[2,2,1,1],[3,0,3,1]],posti:[[2,3,2,1]],gong:[2,1],vassoio:[2]},
- {fisse:[[1,3,4,0],[2,2,2,1],[3,3,3,2]],posti:[[2,3,3,1],[2,1,1,0]],gong:[3,1],vassoio:[3,1]}];
-const SFIDE=[[{"fisse":[[0,2,3,0],[2,2,1,0]],"posti":[[1,2,2,0]],"gong":[3,2],"vassoio":[2]},{"fisse":[[3,3,3,1],[3,2,2,1]],"posti":[[3,1,1,2]],"gong":[2,1],"vassoio":[1]},{"fisse":[[2,0,3,2],[0,0,1,3],[0,3,1,3]],"posti":[[1,0,2,2]],"gong":[0,1],"vassoio":[2]},{"fisse":[[0,3,4,1],[0,2,3,1],[0,1,2,0],[0,0,1,1]],"posti":[[1,1,1,0]],"gong":[2,1],"vassoio":[1]},{"fisse":[[2,2,4,0],[3,2,3,3],[2,3,1,2],[0,1,1,1]],"posti":[[3,3,2,2]],"gong":[1,3],"vassoio":[2]}],[{"fisse":[[3,0,3,2]],"posti":[[2,0,2,2],[1,0,1,2]],"gong":[0,0],"vassoio":[1,2]},{"fisse":[[2,0,3,0]],"posti":[[3,0,2,3],[3,1,1,3]],"gong":[3,2],"vassoio":[2,1]},{"fisse":[[1,1,3,2],[1,0,2,2]],"posti":[[0,1,2,3],[0,2,1,0]],"gong":[1,2],"vassoio":[1,2]},{"fisse":[[3,1,4,3],[3,2,3,3],[2,1,1,0]],"posti":[[3,3,2,2],[2,3,1,2]],"gong":[1,3],"vassoio":[2,1]},{"fisse":[[0,0,4,3],[0,2,2,0],[3,1,1,2]],"posti":[[0,1,3,3],[1,2,1,3]],"gong":[1,3],"vassoio":[3,1]}],[{"fisse":[[3,3,3,2]],"posti":[[2,3,2,2],[1,3,1,2]],"gong":[0,3],"vassoio":[1,2,4]},{"fisse":[[2,0,3,3],[2,2,2,1]],"posti":[[2,1,2,2],[1,1,1,2]],"gong":[0,1],"vassoio":[3,2,1]},{"fisse":[[0,3,4,0],[3,3,1,1],[2,2,2,2]],"posti":[[1,3,3,0],[2,3,2,0]],"gong":[3,2],"vassoio":[1,3,2]},{"fisse":[[1,1,4,2],[0,3,1,0],[3,1,2,3]],"posti":[[0,1,3,3],[0,2,2,3]],"gong":[1,3],"vassoio":[1,3,2]},{"fisse":[[0,0,4,3],[0,1,3,0],[3,1,1,3]],"posti":[[1,1,2,3],[1,2,1,0]],"gong":[2,2],"vassoio":[1,2,3]}]];
+const LIVELLI=[{"fisse":[[1,0,3,3],[1,1,2,3]],"posti":[[1,2,1,3]],"gong":[1,3],"vassoio":[1]},{"fisse":[[1,2,3,1],[1,1,2,0]],"posti":[[2,1,1,3]],"gong":[2,2],"vassoio":[1]},{"fisse":[[2,3,4,1],[2,2,3,1],[2,1,2,0]],"posti":[[3,1,1,3]],"gong":[3,2],"vassoio":[1]}];
+const SFIDE=[[{"fisse":[[0,1,4,3],[0,2,3,0]],"posti":[[1,2,2,0],[2,2,1,0]],"gong":[3,2],"vassoio":[1,2]},{"fisse":[[1,3,4,2],[0,2,2,1]],"posti":[[0,3,3,1],[0,1,1,0]],"gong":[1,1],"vassoio":[1,3]},{"fisse":[[2,3,5,2],[1,1,2,1],[1,0,1,2]],"posti":[[1,3,4,1],[1,2,3,1]],"gong":[0,0],"vassoio":[3,4]},{"fisse":[[2,2,5,3],[2,3,4,2],[0,3,2,1]],"posti":[[1,3,3,2],[0,2,1,0]],"gong":[1,2],"vassoio":[3,1]},{"fisse":[[2,0,5,0],[3,0,4,3],[2,2,1,0]],"posti":[[3,1,3,2],[2,1,2,3]],"gong":[3,2],"vassoio":[3,2]}],[{"fisse":[[3,0,5,2],[0,1,1,0]],"posti":[[2,0,4,2],[1,0,3,2],[0,0,2,3]],"gong":[1,1],"vassoio":[3,2,4]},{"fisse":[[1,0,5,0],[0,1,1,1]],"posti":[[2,0,4,3],[2,1,3,2],[1,1,2,2]],"gong":[0,0],"vassoio":[4,3,2]},{"fisse":[[3,3,6,2],[2,3,5,2],[1,0,1,2]],"posti":[[1,3,4,1],[1,2,3,1],[1,1,2,1]],"gong":[0,0],"vassoio":[3,4,2]},{"fisse":[[0,1,6,1],[0,0,5,0],[2,2,1,1]],"posti":[[1,0,4,3],[1,1,3,3],[1,2,2,0]],"gong":[2,1],"vassoio":[2,4,3]},{"fisse":[[0,3,6,0],[1,2,4,0],[3,1,1,3]],"posti":[[1,3,5,1],[2,2,3,1],[2,1,2,0]],"gong":[3,2],"vassoio":[5,2,3]}],[{"fisse":[[1,0,5,3]],"posti":[[1,1,4,0],[2,1,3,0],[3,1,2,1],[3,0,1,2]],"gong":[2,0],"vassoio":[4,2,1,3]},{"fisse":[[1,0,5,2]],"posti":[[0,0,4,3],[0,1,3,0],[1,1,2,0],[2,1,1,1]],"gong":[2,0],"vassoio":[6,1,4,2,3]},{"fisse":[[3,0,6,3],[0,1,2,1]],"posti":[[3,1,5,2],[2,1,4,2],[1,1,3,2],[0,0,1,0]],"gong":[1,0],"vassoio":[5,4,1,3]},{"fisse":[[2,2,6,0],[1,3,2,1]],"posti":[[3,2,5,3],[3,3,4,2],[2,3,3,2],[1,2,1,2]],"gong":[0,2],"vassoio":[1,4,5,3]},{"fisse":[[2,0,6,0]],"posti":[[3,0,5,3],[3,1,4,2],[2,1,3,2],[1,1,2,1],[1,0,1,2]],"gong":[0,0],"vassoio":[5,3,4,2,1]}]];
 const SEZIONI=[LIVELLI,...SFIDE];
 let versoGong=1,sez=0,inPremio=false; /* sez 0 = palestra (sfondo blu), 1-3 = le sfide */
 const ICONE=['<path d="M12 36h16V24H12zM14 22h12V12H14zM16 10h8V4h-8z" fill="#2C2C2C"/>','<path d="M16 3h8v5h-8z" fill="#2C2C2C"/><ellipse cx="20" cy="21" rx="13" ry="13" fill="#e2463c"/><path d="M16 34h8v5h-8z" fill="#2C2C2C"/>','<path d="M4 32q8-20 17-8t13-14l1 9 5 4-8 3q-8 20-18 7t-10-1z" fill="#2f7d45"/><circle cx="31" cy="18" r="2.5" fill="#111"/>','<g stroke="#c2128f" stroke-width="4"><path d="M20 3v10M20 27v10M3 20h10M27 20h10M8 8l7 7M25 25l7 7M32 8l-7 7M15 25l-7 7"/></g>'];
-function conta(){$('#liv').innerHTML=ICONE.map((d,k)=>`<div class="s${k<sez?' fatto':k==sez?' ora':''}"><svg viewBox="0 0 40 40">${d}</svg></div>`).join('')+'<div class="vuoto"></div>'+SEZIONI[sez].map((_,k)=>`<div class="l${k<n?' fatto':k==n?' ora':''}">${k+1}</div>`).join('')} /* da che parte arriva la biglia: il gong sta di fronte (Valerio 11/12/2026: «deve stare di fronte») */
+const PRIMA=SEZIONI.map((_,s)=>SEZIONI.slice(0,s).flat().length); /* un contatore solo, da 1 a 18: non riparte mai da capo */
+function conta(){$('#liv').innerHTML=SEZIONI.map((L,s)=>`<div class="s${s<sez?' fatto':s==sez?' ora':''}"><svg viewBox="0 0 40 40">${ICONE[s]}</svg></div>`+L.map((_,k)=>`<div class="l${s<sez||s==sez&&k<n?' fatto':s==sez&&k==n?' ora':''}">${PRIMA[s]+k+1}</div>`).join('')).join('')} /* da che parte arriva la biglia: il gong sta di fronte (Valerio 11/12/2026: «deve stare di fronte») */
 /* l'ultima rampa della soluzione è quella alta 1 che guarda la casella del gong */
 const arrivo=l=>[...l.fisse,...l.posti].find(([i,j,h,d])=>h==1&&i+DIRS[d][0]==l.gong[0]&&j+DIRS[d][1]==l.gong[1])[3];
 let liv=null,n=-1,pezzi=[],segni=[],occupato=true,tutorial=false,errore=null;
 const cella=(i,j)=>pezzi.find(p=>p.userData.cella&&p.userData.cella[0]==i&&p.userData.cella[1]==j);
-function metti(p,i,j){const [x,z]=pos(i,j);p.userData.cella=[i,j];p.position.set(x,0,z)}
-function aCasa(p){p.userData.cella=null;p.position.set(...p.userData.casa)}
+function metti(p,i,j){const [x,z]=pos(i,j);p.userData.cella=[i,j];p.position.set(x,0,z);p.scale.setScalar(1)}
+function aCasa(p){p.userData.cella=null;p.position.set(...p.userData.casa);p.scale.setScalar(.65)}
 function cima(p){const [x,z]=pos(...p.userData.cella);return new T.Vector3(x,p.userData.h*H+.72,z)}
 function carica(l){liv=l;turno++;for(const p of pezzi)S.remove(p);for(const s of segni)S.remove(s);pezzi=[];segni=[];errore=null;
  for(const [i,j,h,d] of l.fisse){const p=torre(h,d);p.userData.fissa=true;metti(p,i,j);pezzi.push(p)}
- l.vassoio.forEach((h,k)=>{const p=torre(h,0);p.userData.casa=[(k-(l.vassoio.length-1)/2)*2.2,0,ZV];aCasa(p);pezzi.push(p)});
+ l.vassoio.forEach((h,k)=>{const p=torre(h,0);p.userData.casa=[(k-(l.vassoio.length-1)/2)*Math.min(2.2,5.4/l.vassoio.length),0,ZV];aCasa(p);pezzi.push(p)});
  for(const [i,j] of l.posti){const [x,z]=pos(i,j),t=tratteggio('#c2128f'),q=punto();t.position.set(x,0,z);q.position.set(x,.75,z);q.userData.c=[i,j];segni.push(t,q);S.add(q)}
  const [gx,gz]=pos(...l.gong);gong.position.set(gx,0,gz);versoGong=arrivo(l);gong.rotation.y=versoGong%2?0:70*Math.PI/180; /* di fronte alla rampa, girato di 20 gradi verso il bambino se no si vede di taglio */biglia.position.copy(cima(pezzi[l.partenza||0]));biglia.rotation.set(0,.4,0);biglia.scale.set(1,1,1);
  ultimo=performance.now();scopo();/* l'annuncio solo al primo livello di ogni parte */
- setTimeout(()=>{if(!tutorial&&n==0&&liv===l)appena(['inizio1','inizio1','inizio3','extra'][sez])},700);conta()}
+ setTimeout(()=>{if(tutorial||liv!==l)return;const id=n==0?['inizio1','inizio3','inizio1','inizio2'][sez]:sez==3&&n==1?'extra':null;if(id)appena(id)},700);conta()}
 /* ---------- animazioni ---------- */
 let ultimo=0,suggerendo=false,mostraGong=0;
 function scopo(){mostraGong=performance.now()+2600;[392,587].forEach(f=>nota(f,.9,'sine',.12))}
@@ -139,14 +137,16 @@ async function sbagliato(n){maestroFa('no');suono(n,.6);const frase=errore;setTi
  for(const s of segni.splice(liv.posti.length*2))S.remove(s);
  for(const p of pezzi)if(!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir)){aCasa(p);gira(p,0)}
  biglia.scale.set(1,1,1);biglia.position.copy(cima(pezzi[liv.partenza||0]));occupato=false}
-async function vittoria(g){suono('gong',.9);maestroFa('salta');/* niente bambini che applaudono: la terza voce dice «bravo», poi il senpai spiega (Valerio 11/12/2026) */const detto=tutorial?['fermo1']:[unaDi('b1','b2','b3'),unaDi('ok1','ok2','ok3')];setTimeout(()=>appena(...detto),700);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>2)suono('boom1',.5);
+async function vittoria(g){suono('gong',.9);maestroFa('salta');/* niente bambini che applaudono: la terza voce dice «bravo», poi il senpai spiega (Valerio 11/12/2026) */const detto=tutorial?['fermo1']:[unaDi('b1','b2','b3')];setTimeout(()=>appena(...detto),700);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>2)suono('boom1',.5);
  const base=pezzi.map(p=>p.position.y);
  await vai(2200+forza*300,k=>{gong.userData.d.rotation.x=Math.sin(k*40)*.5*(1-k);biglia.position.y=g.y+Math.abs(Math.sin(k*12))*(.5+forza*.2);biglia.rotation.y=k*12*forza;
   if(forza>1)pezzi.forEach((p,i)=>{if(p.userData.cella)p.position.y=base[i]+Math.abs(Math.sin(k*14+i))*.35*(forza-1)*(1-k)})});
  gong.userData.d.rotation.x=0;
  if(tutorial){tutorial=false;n=0;carica(LIVELLI[0]);occupato=false;return}
- if(n==SEZIONI[sez].length-1)document.querySelectorAll('.l').forEach(e=>e.className='l fatto');
- $('#avanti').hidden=false}
+ document.querySelectorAll('.l.ora').forEach(e=>e.className='l fatto');
+ await lezione()}
+/* dopo ogni livello una piccola lezione di gravità, animata e detta; poi il pulsante per andare avanti */
+async function lezione(){const k=PRIMA[sez]+n+1;intro.chi(()=>parlante);intro.scena('lez'+k);appena('lez'+k);/* la voce non ferma la scena: parte dopo il «bravo», il pulsante c'è subito */await attesa(300);$('#avanti').classList.add('lato');$('#avanti').hidden=false}
 /* ---------- mani del bambino ---------- */
 const ray=new T.Raycaster(),mouse=new T.Vector2(),suolo=new T.Plane(new T.Vector3(0,1,0),0);
 function raggio(e){mouse.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(mouse,cam)}
@@ -213,7 +213,7 @@ const bambu=[[-5.6,-1.3],[-6,-.4],[6.5,-2],[6.2,-.9],[-5.9,4.2]].map(([x,z],k)=>
 const petali=new T.InstancedMesh(new T.CircleGeometry(.09,7),new T.MeshBasicMaterial({color:'#ffb7ca',side:T.DoubleSide}),70),posti_=[...Array(70)].map(()=>[Math.random()*14-7,Math.random()*7,Math.random()*9-4,Math.random()*6]),uno=new T.Object3D();petali.frustumCulled=false;S.add(petali);
 const nuvole=[[-5,3.4,-8],[2,4,-9],[7,3,-7]].map(([x,y,z])=>{const g=new T.Group();g.position.set(x,y,z);S.add(g);for(const [a,b,r] of[[0,0,.5],[.55,-.05,.38],[-.55,-.08,.34],[.15,.22,.36]]){const m=palla(r,bianco_,a,b,0,g);m.castShadow=m.receiveShadow=false}return g});
 /* le voci: una alla volta, mai in coda; la scena non si ferma */
-const CHI={"s1": "taro", "salta": "kenji", "s2": "kenji", "s3": "taro", "s4": "kenji", "s5": "taro", "i1": "taro", "i2": "kenji", "l1": "kenji", "l2": "taro", "l3": "kenji", "l4": "taro", "l5": "kenji", "i10": "taro", "inizio1": "taro", "inizio2": "kenji", "inizio3": "taro", "fermo1": "taro", "fermo2": "kenji", "fermo3": "taro", "pronta1": "kenji", "vuoto1": "kenji", "vuoto2": "taro", "su1": "kenji", "su2": "taro", "salto1": "taro", "alto1": "kenji", "taglio1": "taro", "ok1": "taro", "ok2": "kenji", "ok3": "taro", "fine": "kenji", "b1": "sensei", "b2": "sensei", "b3": "sensei", "apre1a": "taro", "apre1b": "kenji", "apre2a": "kenji", "apre2b": "taro", "apre3a": "taro", "apre3b": "kenji", "extra": "kenji", "finita1": "taro", "finita2": "kenji", "badge": "taro"};
+const CHI={"s1": "taro", "lez1": "taro", "lez2": "kenji", "lez3": "taro", "lez4": "kenji", "lez5": "taro", "lez6": "kenji", "lez7": "taro", "lez8": "kenji", "lez9": "taro", "lez10": "kenji", "lez11": "taro", "lez12": "kenji", "lez13": "taro", "lez14": "kenji", "lez15": "taro", "lez16": "kenji", "lez17": "taro", "lez18": "kenji", "salta": "kenji", "s2": "kenji", "s3": "taro", "s4": "kenji", "s5": "taro", "i1": "taro", "i2": "kenji", "l1": "kenji", "l2": "taro", "l3": "kenji", "l4": "taro", "l5": "kenji", "i10": "taro", "inizio1": "taro", "inizio2": "kenji", "inizio3": "taro", "fermo1": "taro", "fermo2": "kenji", "fermo3": "taro", "pronta1": "kenji", "vuoto1": "kenji", "vuoto2": "taro", "su1": "kenji", "su2": "taro", "salto1": "taro", "alto1": "kenji", "taglio1": "taro", "ok1": "taro", "ok2": "kenji", "ok3": "taro", "fine": "kenji", "b1": "sensei", "b2": "sensei", "b3": "sensei", "apre1a": "taro", "apre1b": "kenji", "apre2a": "kenji", "apre2b": "taro", "apre3a": "taro", "apre3b": "kenji", "extra": "kenji", "finita1": "taro", "finita2": "kenji", "badge": "taro"};
 let voce=null,parlante=null,finisci=null,prossima=performance.now()+9000,ultime={};
 function zitto(){turno++;if(voce)voce.pause();const f=finisci;finisci=null;voce=null;parlante=null;if(f)f()}
 /* la frase nuova non taglia mai quella in corso: parte appena finisce, la scena intanto va avanti */
@@ -260,9 +260,10 @@ async function premio(){occupato=true;turno++;intro.chi(()=>parlante);intro.scen
  appena(unaDi('b1','b2','b3'),...[[],['finita1'],['finita2'],['fine','badge']][sez]);
  await attesa(3500);if(sez==3){$('#premio').style.display='block';setTimeout(()=>suono('boom3',.5),1500);return} /* dopo l'ultima il gioco finisce: niente pulsante per ricominciare */
  await finitaVoce();inPremio=true;$('#avanti').classList.add('basso');$('#avanti').hidden=false}
-$('#avanti').onclick=()=>{$('#avanti').hidden=true;$('#avanti').classList.remove('basso');
+$('#avanti').onclick=()=>{$('#avanti').hidden=true;$('#avanti').classList.remove('basso','lato');
  if(!ac){ac=new AudioContext();presentazione();return}
  if(inPremio){inPremio=false;presentaSfida(sez+1);return}
+ intro.via();
  if(n==SEZIONI[sez].length-1){sez?premio():presentaSfida(1);return}
  n++;carica(SEZIONI[sez][n]);occupato=false};
 carica(TUTORIAL);setTimeout(intro.prepara,200);
