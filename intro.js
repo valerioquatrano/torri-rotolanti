@@ -26,7 +26,7 @@ function villaggio(notte){return tela(x=>{x.fillStyle=notte?grad(x,0,H,'#0c1030'
  for(let i=0;i<22;i++)pino(x,r(250,0),r(820,690),r(60,34),notte?'#0f2a2a':'#2f6d4a');for(let i=0;i<20;i++)pino(x,r(W,1380),r(830,700),r(60,34),notte?'#0f2a2a':'#2f6d4a');
  x.strokeStyle=notte?'#241c2c':'#5a3320';x.lineWidth=4;x.beginPath();x.moveTo(440,470);for(const [a,b] of POSTI_L)x.quadraticCurveTo(a-50,b+10,a,b-30);x.stroke()})}
 const TELE={};
-const tela_=n=>TELE[n]||(TELE[n]=({
+const tela_=n=>TELE[n]||(TELE[n]=SFONDI[n]?SFONDI[n]():({
  cielo:()=>tela(x=>{x.fillStyle=grad(x,0,H,'#7fc4f5','#d9efff','#fff6e8');x.fillRect(0,0,W,H);macchie(x,90,['#fff','#ffe3ea','#e9dcff'],40,330,190,44,.5);montagne(x,560,300,'#8fb0cf',true);nebbia(x,520);montagne(x,660,300,'#5d85a8',true);nebbia(x,610,.35);
   x.fillStyle=grad(x,600,H,'#8cc06a','#3f7d52');x.fillRect(0,640,W,H);macchie(x,700,['#a8d27a','#4f9158','#c9e08c','#6fae63'],645,H,60,14,.5);
   x.strokeStyle='#bfe8ff';x.lineCap='round';for(const [w,a] of[[34,.9],[12,1]]){x.globalAlpha=a;x.lineWidth=w;x.beginPath();x.moveTo(900,640);x.bezierCurveTo(700,720,1100,760,760,W/2+120);x.stroke()}x.globalAlpha=1;for(let i=0;i<90;i++)pino(x,r(W),r(880,690),r(26,12),'#2d6248')}),
@@ -66,6 +66,36 @@ const SCENE={
 };
 /* la scheda delle leggi: pergamena, e il senpai che spiega di lato */
 function scheda(chi,ora){g.drawImage(tela_('pergamena'),0,0);senpai(chi||'taro',1330,660,.82,ora,!!chi)}
+/* ---------- le 3 sfide: sfondi, presentazione e premio (Valerio 11/12/2026: «finita una sfida mette un'introduzione… cambia lo sfondo dietro») ---------- */
+function canna(x,a,l,col,nodo){x.fillStyle=col;x.fillRect(a,-10,l,H+20);x.fillStyle=nodo;for(let y=r(200,40);y<H;y+=r(230,150))x.fillRect(a-3,y,l+6,9);x.globalAlpha=.25;x.fillStyle='#fff';x.fillRect(a+l*.2,-10,l*.18,H+20);x.globalAlpha=1}
+const SFONDI={
+ bambu:()=>tela(x=>{x.fillStyle=grad(x,0,H,'#e9f7d8','#a9d9b0','#6fae7a');x.fillRect(0,0,W,H);macchie(x,90,['#fff','#fff6c9'],0,420,150,60,.35);for(let i=0;i<34;i++)canna(x,r(W),r(18,10),'#9cc796','#85b283');nebbia(x,520,.3);
+  for(let i=0;i<16;i++){const a=i<8?r(330,0):r(W,1270);canna(x,a,r(40,24),'#4c9a54','#2f6b37');for(let k=0;k<9;k++){x.save();x.translate(a+r(90,-60),r(330,0));x.rotate(r(1,-1));tondo(x,0,0,r(60,34),11,k%2?'#3f8a49':'#5aa845');x.restore()}}
+  x.fillStyle=grad(x,740,H,'#7fb765','#3f7d45');x.beginPath();x.moveTo(0,790);x.bezierCurveTo(450,720,1100,850,W,760);x.lineTo(W,H);x.lineTo(0,H);x.fill();macchie(x,420,['#a9d36a','#4f9158','#c9e08c'],790,H,30,9,.6)}),
+ neve:()=>tela(x=>{x.fillStyle=grad(x,0,H,'#5f8fd0','#bfd9f2','#fdf3ee');x.fillRect(0,0,W,H);macchie(x,70,['#fff','#e9dcff'],40,300,200,40,.45);montagne(x,640,520,'#8aa6c8',true);nebbia(x,540,.35);montagne(x,760,400,'#6382a8',true);
+  pagoda(x,1360,640,200,'#f4dcb4','#c0392b','#ffe27a');x.fillStyle=grad(x,690,H,'#ffffff','#cfe0f4');x.beginPath();x.moveTo(0,740);x.bezierCurveTo(500,660,1000,800,W,690);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+  for(let i=0;i<14;i++){const a=i<7?r(300,0):r(W,1300),b=r(880,730),s=r(60,36);pino(x,a,b,s,'#2d5c52');pino(x,a,b-s*1.75,s*.42,'#fff')}}),
+ festa:()=>tela(x=>{x.drawImage(villaggio(true),0,0);POSTI_L.forEach(([a,b])=>{const q=x.createRadialGradient(a,b,4,a,b,80);q.addColorStop(0,'#ffd25acc');q.addColorStop(1,'#ffd25a00');tondo(x,a,b,80,80,q);tondo(x,a,b,22,27,'#e2463c')});
+  [[300,170,'#ffc300'],[620,120,'#ff6fb5'],[1040,190,'#6fe0ff']].forEach(([a,b,col])=>scoppio(x,a,b,1,col,.75))})
+};
+function scoppio(x,a,b,f,col,alfa){x.save();x.globalAlpha=alfa;x.strokeStyle=x.fillStyle=col;x.lineWidth=7;x.lineCap='round';for(let k=0;k<14;k++){const an=k*Math.PI/7,r1=30+f*80,r2=60+f*130;x.beginPath();x.moveTo(a+Math.cos(an)*r1,b+Math.sin(an)*r1+f*f*30);x.lineTo(a+Math.cos(an)*r2,b+Math.sin(an)*r2+f*f*40);x.stroke();tondo(x,a+Math.cos(an+.2)*r2*1.15,b+Math.sin(an+.2)*r2*1.15+f*f*50,6,6,col)}x.restore()}
+const fuochi=(ora,quanti)=>{for(let k=0;k<quanti;k++){const f=(ora/1300+k*.37)%1,giro=Math.floor(ora/1300+k*.37);scoppio(g,180+(k*433+giro*271)%1250,110+(k*157+giro*89)%300,f,['#ffc300','#ff6fb5','#6fe0ff','#8dff7a','#ffffff'][(k+giro)%5],1-f*f)}};
+function drago(a,b,t,sveglio,volo){const p=i=>[a-i*46*(volo?1:.45),b+Math.sin(i*.7-(volo?t/220:0))*(volo?55:14)+(volo?0:Math.cos(i*1.1)*22)];
+ for(let i=11;i>0;i--){const [x,y]=p(i),s=62-i*3.6;poli(g,[[x-14,y-s+6],[x,y-s-30],[x+14,y-s+6]],'#ffc300');tondo(g,x,y,s,s,'#3f9b57');tondo(g,x,y+s*.45,s*.55,s*.4,'#cfe88a')}
+ const [x,y]=p(0);for(const e of[-1,1]){poli(g,[[x+e*38,y-62],[x+e*72,y-140],[x+e*66,y-52]],'#f2c14e')}tondo(g,x,y,92,82,'#48ad62');tondo(g,x+46,y+24,62,44,'#62c476');for(const e of[26,74])tondo(g,x+e,y+10,7,6,'#244c2e');
+ for(const e of[-26,30]){if(sveglio){tondo(g,x+e,y-24,22,24,'#fff');tondo(g,x+e+4,y-20,11,12,'#111');tondo(g,x+e+8,y-26,4,4,'#fff')}else{g.strokeStyle='#111';g.lineWidth=7;g.lineCap='round';g.beginPath();g.arc(x+e,y-28,18,.4,2.7);g.stroke()}}
+ g.strokeStyle='#7a2a2a';g.lineWidth=8;g.beginPath();g.arc(x+40,y+34,26,.3,2.6);g.stroke();for(const e of[-1,1]){g.strokeStyle='#fbfaf5';g.lineWidth=9;g.beginPath();g.moveTo(x+60,y+28+e*8);g.quadraticCurveTo(x+150,y+e*30+Math.sin(t/200)*14,x+170,y+60*e);g.stroke()}
+ if(!sveglio){g.fillStyle='#fff';g.font='700 70px Segoe Print';for(let k=0;k<3;k++){const f=(t/1500+k/3)%1;g.globalAlpha=1-f;g.fillText('z',x+60+f*130,y-100-f*160)}g.globalAlpha=1}}
+const lanternona=(a,b,s,accesa,ora)=>{g.save();g.translate(a,b);g.scale(s,s);lanterna(0,0,accesa,ora);g.restore()};
+const SIMBOLI=[null,(o)=>lanternona(800,300,3.4,true,o),(o)=>drago(820,300,o,true,false),(o)=>{fuochi(o,3)}];
+const FONDI=['','bambu','neve','festa'];
+for(const s of[1,2,3]){
+ SCENE['sfida'+s]=(t,ora,chi)=>{g.drawImage(tela_(FONDI[s]),0,0);const e=1-Math.pow(1-Math.min(t/700,1),3);SIMBOLI[s](ora);senpai('taro',-300+e*640,700,1.05,ora,chi=='taro');senpai('kenji',1900-e*640,700,1.05,ora,chi=='kenji')};
+}
+SCENE.premio1=(t,ora)=>{g.drawImage(tela_('bambu'),0,0);g.fillStyle=`rgba(20,20,60,${.45*Math.max(0,1-t/3500)+.15})`;g.fillRect(0,0,W,H);for(let i=0;i<5;i++)lanternona(240+i*280,300+(i%2)*70,3,t>500+i*520,ora);for(let i=0;i<40;i++)tondo(g,(i*173)%1600,900-(i*61+ora*.1)%900,5,5,'#ffe9a0')};
+SCENE.premio2=(t,ora)=>{g.drawImage(tela_('neve'),0,0);const sv=t>1600,v=t>2600,k=Math.max(0,(t-2600)/1000);if(!v)drago(950,640,ora,sv,false);else drago(950+Math.sin(k*1.3)*520,640-Math.min(k/1.2,1)*330+Math.sin(k*2.6)*90,ora,true,true);for(let i=0;i<50;i++)tondo(g,(i*131+ora*.03)%1600,(i*197+ora*(.08+i%3*.03))%900,5,5,'#fff')};
+SCENE.premio3=(t,ora)=>{g.drawImage(tela_('festa'),0,0);fuochi(ora,t<1500?3:7)};
+export const quadro=n=>tela_(n);
 let nome='volo',da=0,vecchia=null,cambio=0,gira=false,chiParla=()=>null;
 function disegna(ora){if(!gira)return;SCENE[nome](ora-da,ora,chiParla());const k=(ora-cambio)/700;if(vecchia&&k<1){g.globalAlpha=1-k;g.drawImage(vecchia,0,0);g.globalAlpha=1}requestAnimationFrame(disegna)}
 export function scena(n){if(!gira){gira=true;c.hidden=false;nome=n;da=performance.now();requestAnimationFrame(disegna);return}if(n==nome)return;vecchia=vecchia||document.createElement('canvas');vecchia.width=W;vecchia.height=H;vecchia.getContext('2d').drawImage(c,0,0);nome=n;da=cambio=performance.now()}

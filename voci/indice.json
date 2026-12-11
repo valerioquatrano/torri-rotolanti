@@ -16,7 +16,12 @@
   "Salto troppo grande! Un gradino solo.": "torri-salto1.mp3",
   "Di lato non suona! Colpiscilo davanti.": "torri-taglio1.mp3",
   "Bravissimo! Un gradino alla volta!": "torri-ok1.mp3",
-  "Perfetto! Frecce messe giuste!": "torri-ok3.mp3"
+  "Perfetto! Frecce messe giuste!": "torri-ok3.mp3",
+  "Andiamo nel bosco di bambù!": "torri-apre1a.mp3",
+  "Svegliamo il drago che dorme!": "torri-apre2b.mp3",
+  "Stasera c'è la festa!": "torri-apre3a.mp3",
+  "Le lanterne brillano tutte!": "torri-finita1.mp3",
+  "Hai vinto il badge delle torri!": "torri-badge.mp3"
  },
  "kenji": {
   "Se la sai già, premi qui!": "torri-salta.mp3",
@@ -33,6 +38,11 @@
   "Non può salire! Serve una torre più bassa.": "torri-su1.mp3",
   "Troppo alta! Serve la torre piccola.": "torri-alto1.mp3",
   "Gong! La gravità ti ha aiutato!": "torri-ok2.mp3",
+  "Accendi tutte le lanterne!": "torri-apre1b.mp3",
+  "Ora saliamo sul monte!": "torri-apre2a.mp3",
+  "Facciamo partire i fuochi!": "torri-apre3b.mp3",
+  "Una torre è di troppo!": "torri-extra.mp3",
+  "Il drago si è svegliato!": "torri-finita2.mp3",
   "Il villaggio è di nuovo acceso. Complimenti!": "torri-fine.mp3"
  },
  "sensei": {
