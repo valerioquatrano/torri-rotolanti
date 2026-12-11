@@ -1,0 +1,28 @@
+{
+ "personaggi": {
+  "taro": {
+   "personaggio": "Senpai Taro",
+   "tipo": "umano",
+   "tono_hz": [
+    60,
+    450
+   ]
+  },
+  "kenji": {
+   "personaggio": "Senpai Kenji",
+   "tipo": "umano",
+   "tono_hz": [
+    60,
+    450
+   ]
+  },
+  "sensei": {
+   "personaggio": "Maestro giapponese",
+   "tipo": "umano",
+   "tono_hz": [
+    60,
+    450
+   ]
+  }
+ }
+}

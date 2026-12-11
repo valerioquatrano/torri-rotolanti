@@ -1,0 +1,43 @@
+{
+ "taro": {
+  "Tra le montagne c'è un villaggio felice.": "torri-s1.mp3",
+  "Ma una notte il gong ha taciuto!": "torri-s3.mp3",
+  "Serve un aiutante coraggioso: tu!": "torri-s5.mp3",
+  "Ciao! Io sono Senpai Taro!": "torri-i1.mp3",
+  "In discesa, la biglia corre sempre di più.": "torri-l2.mp3",
+  "Scendi un gradino alla volta.": "torri-l4.mp3",
+  "Adesso guarda come faccio!": "torri-i10.mp3",
+  "Porta la biglia al gong!": "torri-inizio1.mp3",
+  "Due torri da mettere: conta i gradini!": "torri-inizio3.mp3",
+  "Forza, tocca a te!": "torri-fermo1.mp3",
+  "Guarda dove punta la freccia.": "torri-fermo3.mp3",
+  "Cade giù! Serve una torre lì.": "torri-vuoto2.mp3",
+  "In salita no! Serve un gradino giù.": "torri-su2.mp3",
+  "Salto troppo grande! Un gradino solo.": "torri-salto1.mp3",
+  "Di lato non suona! Colpiscilo davanti.": "torri-taglio1.mp3",
+  "Bravissimo! Un gradino alla volta!": "torri-ok1.mp3",
+  "Perfetto! Frecce messe giuste!": "torri-ok3.mp3"
+ },
+ "kenji": {
+  "Se la sai già, premi qui!": "torri-salta.mp3",
+  "Ogni sera il grande gong lo protegge.": "torri-s2.mp3",
+  "Tutte le lanterne si sono spente.": "torri-s4.mp3",
+  "E io sono Senpai Kenji!": "torri-i2.mp3",
+  "Prima legge: la gravità tira in giù.": "torri-l1.mp3",
+  "Da sola, la biglia non sale.": "torri-l3.mp3",
+  "Il gong colpito vibra: ecco il suono!": "torri-l5.mp3",
+  "Forza, fai scendere la biglia!": "torri-inizio2.mp3",
+  "Tocca la torre per girarla.": "torri-fermo2.mp3",
+  "Premi sulla biglia!": "torri-pronta1.mp3",
+  "Lì è vuoto! Gira la freccia.": "torri-vuoto1.mp3",
+  "Non può salire! Serve una torre più bassa.": "torri-su1.mp3",
+  "Troppo alta! Serve la torre piccola.": "torri-alto1.mp3",
+  "Gong! La gravità ti ha aiutato!": "torri-ok2.mp3",
+  "Il villaggio è di nuovo acceso. Complimenti!": "torri-fine.mp3"
+ },
+ "sensei": {
+  "Bravo, piccolo Einstein San!": "torri-b1.mp3",
+  "Ooh! Molto bravo, piccolo Einstein San!": "torri-b2.mp3",
+  "Bravissimo, piccolo Einstein San!": "torri-b3.mp3"
+ }
+}
