@@ -146,7 +146,7 @@ async function vittoria(g){suono('gong',.9);maestroFa('salta');/* niente bambini
  document.querySelectorAll('.l.ora').forEach(e=>e.className='l fatto');
  await lezione()}
 /* dopo ogni livello una piccola lezione di gravità, animata e detta; poi il pulsante per andare avanti */
-async function lezione(){const k=PRIMA[sez]+n+1;intro.chi(()=>parlante);intro.scena('lez'+k);appena('lez'+k);/* la voce non ferma la scena: parte dopo il «bravo», il pulsante c'è subito */await attesa(300);$('#avanti').classList.add('lato');$('#avanti').hidden=false}
+async function lezione(){const k=PRIMA[sez]+n+1;intro.chi(()=>parlante);intro.scena('lez'+k);(async()=>{const t0=performance.now();while(voce&&performance.now()-t0<6000)await attesa(100);if(!voce)await parla('lez'+k)})();/* la frase della lezione non dipende da «Avanti»: nessun clic la cancella e la scena non aspetta (Valerio 11/12/2026: «non ha terminato la frase») */await attesa(300);$('#avanti').classList.add('lato');$('#avanti').hidden=false}
 /* ---------- mani del bambino ---------- */
 const ray=new T.Raycaster(),mouse=new T.Vector2(),suolo=new T.Plane(new T.Vector3(0,1,0),0);
 function raggio(e){mouse.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(mouse,cam)}
