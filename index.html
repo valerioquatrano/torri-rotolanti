@@ -1,5 +1,5 @@
 <!doctype html>
-<meta charset="utf-8"><script src="/giochi-junior/ej.js"></script><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torri rotolanti</title>
+<meta charset="utf-8"><script src="/giochi-junior/ej.js"></script><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torri rotolanti</title><link rel="icon" href="data:,">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#9fd8ef;font-family:"Segoe Print","Segoe UI",sans-serif;user-select:none}
 canvas{display:block;touch-action:none}
@@ -61,7 +61,7 @@ function gira(g,d){const {h,s}=g.userData,[dx,dz]=DIRS[d];g.userData.dir=d;s.pos
 const gong=new T.Group();S.add(gong);
 {for(const e of[-.62,.62])add(new T.CylinderGeometry(.08,.08,1.5,12),carta('#e2463c'),e,.75,0,gong);B(1.45,.14,.14,car,0,1.52,0,gong);
  const met=new T.MeshStandardMaterial({color:'#e8c24a',metalness:.6,roughness:.3});const d=new T.Group();d.position.y=.82;gong.add(d);gong.userData.d=d;
- add(new T.CylinderGeometry(.52,.52,.12,36),met,0,0,0,d).rotation.x=Math.PI/2;add(new T.TorusGeometry(.34,.035,10,36),met,0,0,.07,d);add(new T.SphereGeometry(.14,18,14),carta('#e2463c'),0,0,.12,d)}
+ add(new T.CylinderGeometry(.52,.52,.12,36),met,0,0,0,d).rotation.x=Math.PI/2;for(const l of[-1,1]){add(new T.TorusGeometry(.34,.035,10,36),met,0,0,.07*l,d);add(new T.SphereGeometry(.14,18,14),carta('#e2463c'),0,0,.12*l,d)}}
 const biglia=new T.Group();S.add(biglia);
 {add(new T.SphereGeometry(.36,32,24),new T.MeshStandardMaterial({color:'#b9c9e6',metalness:.5,roughness:.25}),0,0,0,biglia);
  const bianco=new T.MeshStandardMaterial({color:'#fff'}),nero=new T.MeshStandardMaterial({color:'#111'});
@@ -78,6 +78,9 @@ const LIVELLI=[
  {fisse:[[0,1,3,0],[1,1,2,0]],posti:[[2,1,1,0]],gong:[3,1],vassoio:[1]},
  {fisse:[[0,3,4,0],[1,3,3,0],[2,2,1,1],[3,0,3,1]],posti:[[2,3,2,1]],gong:[2,1],vassoio:[2]},
  {fisse:[[1,3,4,0],[2,2,2,1],[3,3,3,2]],posti:[[2,3,3,1],[2,1,1,0]],gong:[3,1],vassoio:[3,1]}];
+let versoGong=1; /* da che parte arriva la biglia: il gong sta di fronte (Valerio 11/12/2026: «deve stare di fronte») */
+/* l'ultima rampa della soluzione è quella alta 1 che guarda la casella del gong */
+const arrivo=l=>[...l.fisse,...l.posti].find(([i,j,h,d])=>h==1&&i+DIRS[d][0]==l.gong[0]&&j+DIRS[d][1]==l.gong[1])[3];
 let liv=null,n=-1,pezzi=[],segni=[],occupato=true,tutorial=false,errore=null;
 const cella=(i,j)=>pezzi.find(p=>p.userData.cella&&p.userData.cella[0]==i&&p.userData.cella[1]==j);
 function metti(p,i,j){const [x,z]=pos(i,j);p.userData.cella=[i,j];p.position.set(x,0,z)}
@@ -87,8 +90,8 @@ function carica(l){liv=l;for(const p of pezzi)S.remove(p);for(const s of segni)S
  for(const [i,j,h,d] of l.fisse){const p=torre(h,d);p.userData.fissa=true;metti(p,i,j);pezzi.push(p)}
  l.vassoio.forEach((h,k)=>{const p=torre(h,0);p.userData.casa=[(k-(l.vassoio.length-1)/2)*2.2,0,ZV];aCasa(p);pezzi.push(p)});
  for(const [i,j] of l.posti){const [x,z]=pos(i,j),t=tratteggio('#c2128f'),q=punto();t.position.set(x,0,z);q.position.set(x,.75,z);q.userData.c=[i,j];segni.push(t,q);S.add(q)}
- const [gx,gz]=pos(...l.gong);gong.position.set(gx,0,gz);biglia.position.copy(cima(pezzi[l.partenza||0]));biglia.rotation.set(0,.4,0);biglia.scale.set(1,1,1);
- ultimo=performance.now();scopo();
+ const [gx,gz]=pos(...l.gong);gong.position.set(gx,0,gz);versoGong=arrivo(l);gong.rotation.y=versoGong%2?0:70*Math.PI/180; /* di fronte alla rampa, girato di 20 gradi verso il bambino se no si vede di taglio */biglia.position.copy(cima(pezzi[l.partenza||0]));biglia.rotation.set(0,.4,0);biglia.scale.set(1,1,1);
+ ultimo=performance.now();scopo();setTimeout(()=>maestroFa('indica'),500);
  document.querySelectorAll('.l').forEach((e,k)=>e.className='l'+(k<n?' fatto':k==n?' ora':''))}
 /* ---------- animazioni ---------- */
 let ultimo=0,suggerendo=false,mostraGong=0;
@@ -104,8 +107,10 @@ async function rotola(){occupato=true;anello.visible=false;let p=pezzi[liv.parte
   const {h,dir,cella:[i,j]}=p.userData,[dx,dz]=DIRS[dir],a=i+dx,b=j+dz,da=cima(p);
   nota(180+h*60,.45,'triangle',.2,120+h*30);
   const bordo=da.clone().add(new T.Vector3(dx*.75,-.35,dz*.75));await volo(da,bordo,420);
-  if(a==liv.gong[0]&&b==liv.gong[1]){ const g=new T.Vector3(gong.position.x-dx*.3,.82,gong.position.z-dz*.3+(dz<0?.35:0));
-   if(h==1){await volo(bordo,g,300);await vittoria(g);return}
+  if(a==liv.gong[0]&&b==liv.gong[1]){ const g=new T.Vector3(gong.position.x-dx*.6,.82,gong.position.z-dz*.6);
+   if(h==1&&dir%2==versoGong%2){await volo(bordo,g,300);await vittoria(g);return}
+   /* di taglio sbatte sul palo: il gong non suona */
+   if(h==1){rosso(a,b);const palo=new T.Vector3(gong.position.x-dx*.95,.82,gong.position.z-dz*.95);await volo(bordo,palo,300);await volo(palo,new T.Vector3((i-1.5)*P+dx*.9,.36,(j-1.5)*P+dz*.9),500,.7);return sbagliato('boom3')}
    rosso(a,b);await volo(bordo,new T.Vector3(g.x+dx*3,.36,g.z+dz*3),800,2.5);return sbagliato('boom2')}
   const q=a>=0&&a<4&&b>=0&&b<4?cella(a,b):null;
   if(q&&q.userData.h==h-1){await volo(bordo,cima(q),330,.25);p=q;continue}
@@ -113,11 +118,11 @@ async function rotola(){occupato=true;anello.visible=false;let p=pezzi[liv.parte
   rosso(a,b);const [qx,qz]=pos(a,b),muro=new T.Vector3(qx-dx*.8,Math.min(bordo.y,q.userData.h*H),qz-dz*.8);
   await volo(bordo,muro,250);await volo(muro,new T.Vector3(da.x,da.y,da.z),600,1);return sbagliato('boom3')}
 }
-async function sbagliato(n){suono(n,.6);nota(320,.7,'sawtooth',.12,70);await attesa(2200);ultimo=performance.now()-3000;
+async function sbagliato(n){maestroFa('no');suono(n,.6);nota(320,.7,'sawtooth',.12,70);await attesa(2200);ultimo=performance.now()-3000;
  for(const s of segni.splice(liv.posti.length*2))S.remove(s);
  for(const p of pezzi)if(!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir)){aCasa(p);gira(p,0)}
  biglia.scale.set(1,1,1);biglia.position.copy(cima(pezzi[liv.partenza||0]));occupato=false}
-async function vittoria(g){gongSuono();suono('applauso1',.7);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>1)suono('coro1',.7);if(forza>2)suono('boom1',.5);
+async function vittoria(g){suono('gong',.9);maestroFa('salta');suono('applauso1',.7);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>1)suono('coro1',.7);if(forza>2)suono('boom1',.5);
  const base=pezzi.map(p=>p.position.y);
  await vai(2200+forza*300,k=>{gong.userData.d.rotation.x=Math.sin(k*40)*.5*(1-k);biglia.position.y=g.y+Math.abs(Math.sin(k*12))*(.5+forza*.2);biglia.rotation.y=k*12*forza;
   if(forza>1)pezzi.forEach((p,i)=>{if(p.userData.cella)p.position.y=base[i]+Math.abs(Math.sin(k*14+i))*.35*(forza-1)*(1-k)})});
@@ -156,6 +161,44 @@ async function suggerisci(){suggerendo=true;const m=$('#mano'),libero=pezzi.find
  if(libero&&posto){const [x,z]=pos(posto[0],posto[1]);await mano(libero.position.clone().setY(.8),500);if(fermo())await tocco();if(fermo())await mano(new T.Vector3(x,.3,z),1100);if(fermo())await attesa(600)}
  else{await mano(biglia.position,500);if(fermo())await tocco()}
  m.style.display='none';ultimo=performance.now();suggerendo=false}
+/* ---------- il maestro e la scena che si muove (Valerio 11/12/2026: «mettici un cinese che ogni tanto interviene, è tutto troppo statico») ---------- */
+const liscio=c=>new T.MeshStandardMaterial({color:c,roughness:.8}),rosa=liscio('#f0c29a'),bianco_=liscio('#fbfaf5'),nero_=liscio('#222'),rosso_=liscio('#c9322b'),oro=liscio('#f2c14e'),verde=liscio('#5aa845');
+const palla=(r,m,x,y,z,p)=>add(new T.SphereGeometry(r,20,16),m,x,y,z,p),cil=(a,b,h,m,x,y,z,p)=>add(new T.CylinderGeometry(a,b,h,20),m,x,y,z,p);
+const maestro=new T.Group(),corpo=new T.Group(),testa=new T.Group(),braccia=[];S.add(maestro);maestro.add(corpo);
+cil(.3,.68,1.25,rosso_,0,.72,0,corpo);cil(.66,.7,.12,oro,0,.14,0,corpo);cil(.46,.49,.17,oro,0,.8,0,corpo);B(.16,.72,.05,oro,0,1.0,.43,corpo).rotation.x=-.28;
+for(const e of[-1,1]){const b=new T.Group();b.position.set(e*.32,1.22,0);corpo.add(b);cil(.12,.24,.7,rosso_,0,-.33,0,b);cil(.25,.25,.08,oro,0,-.66,0,b);palla(.12,rosa,0,-.76,0,b);b.rotation.z=e*.35;braccia.push(b);palla(.17,nero_,e*.24,.06,.3,maestro)}
+testa.position.y=1.7;corpo.add(testa);palla(.37,rosa,0,0,0,testa);palla(.09,rosa,0,-.04,.37,testa);
+const occhi=[-.13,.13].map(x=>palla(.045,nero_,x,.07,.34,testa));
+for(const e of[-1,1]){B(.2,.06,.06,bianco_,e*.14,.19,.34,testa).rotation.z=-e*.3;const baffo=add(new T.ConeGeometry(.07,.5,10),bianco_,e*.2,-.24,.36,testa);baffo.rotation.z=e*2.7;palla(.09,rosa,e*.37,.02,0,testa)}
+const barba=add(new T.ConeGeometry(.2,.62,14),bianco_,0,-.48,.28,testa);barba.rotation.x=Math.PI;
+add(new T.SphereGeometry(.385,20,12,0,6.29,0,1.15),nero_,0,.06,-.01,testa);palla(.08,rosso_,0,.46,0,testa);
+maestro.scale.setScalar(1.15);maestro.position.set(-5.15,-.1,1.9);maestro.rotation.y=.55;
+/* lanterne che dondolano, bambù che si piega, petali che cadono, nuvole che passano */
+const lanterne=[[-4.5,6.4],[4.9,-2.6],[5.3,2.4]].map(([x,z],k)=>{const palo=new T.Group();palo.position.set(x,0,z);S.add(palo);cil(.07,.09,3,rosso_,0,1.5,0,palo);B(.9,.09,.09,rosso_,x<0?.4:-.4,2.95,0,palo);
+ const l=new T.Group();l.position.set(x<0?.8:-.8,2.95,0);palo.add(l);cil(.015,.015,.3,nero_,0,-.15,0,l);palla(.36,rosso_,0,-.65,0,l).scale.y=.82;cil(.18,.18,.1,oro,0,-.35,0,l);cil(.18,.18,.1,oro,0,-.95,0,l);cil(.03,.06,.35,oro,0,-1.17,0,l);l.userData.f=k*2.1;return l});
+const bambu=[[-5.6,-1.3],[-6,-.4],[5.9,-.3],[5.5,.6],[-5.9,4.2]].map(([x,z],k)=>{const g=new T.Group();g.position.set(x,-.2,z);S.add(g);const h=2.2+(k%3)*.5;for(let q=0;q<4;q++){cil(.09,.1,h/4-.04,verde,0,h/8+q*h/4,0,g);cil(.12,.12,.04,verde,0,(q+1)*h/4,0,g)}
+ for(const e of[-1,1,-1,1].keys())palla(.18,verde,(e%2?1:-1)*.28,h-.12*e,0,g).scale.set(1.8,.22,.6);g.userData.f=k;return g});
+const petali=new T.InstancedMesh(new T.CircleGeometry(.09,7),new T.MeshBasicMaterial({color:'#ffb7ca',side:T.DoubleSide}),70),posti_=[...Array(70)].map(()=>[Math.random()*14-7,Math.random()*7,Math.random()*9-4,Math.random()*6]),uno=new T.Object3D();petali.frustumCulled=false;S.add(petali);
+const nuvole=[[-5,3.4,-8],[2,4,-9],[7,3,-7]].map(([x,y,z])=>{const g=new T.Group();g.position.set(x,y,z);S.add(g);for(const [a,b,r] of[[0,0,.5],[.55,-.05,.38],[-.55,-.08,.34],[.15,.22,.36]]){const m=palla(r,bianco_,a,b,0,g);m.castShadow=m.receiveShadow=false}return g});
+/* cosa fa il maestro: saluta, indica, salta e ride, scuote la testa; da solo ogni 8-13 secondi */
+let mossa='saluta',mossaDa=performance.now(),prossima=0;
+function maestroFa(m){mossa=m;mossaDa=performance.now();if(m=='salta'){suono('risata',.8)}else if(m=='indica'||m=='saluta')suono('piattini',.5);prossima=performance.now()+8000+Math.random()*5000}
+const DURATA={saluta:1800,indica:1900,salta:1900,no:1600,giro:1300};
+function vivo(t){const k=mossa?(performance.now()-mossaDa)/DURATA[mossa]:1,[sx,dx_]=braccia,su=Math.sin(Math.min(k,1)*Math.PI);
+ if(k>=1&&mossa)mossa=null;
+ if(!mossa&&!occupato&&performance.now()>prossima)maestroFa(['saluta','indica','giro','salta'][Math.floor(Math.random()*4)]);
+ corpo.position.y=Math.abs(Math.sin(t/520))*.07;corpo.rotation.z=Math.sin(t/780)*.05;testa.rotation.set(Math.sin(t/900)*.06,Math.sin(t/1300)*.35,0);
+ sx.rotation.set(0,0,-.35);dx_.rotation.set(0,0,.35);maestro.position.y=-.1;maestro.rotation.y=.55;
+ for(const o of occhi)o.scale.y=t%3200<130?.15:1;
+ if(mossa=='saluta')dx_.rotation.z=.35+su*(2.1+Math.sin(t/90)*.35);
+ if(mossa=='indica'){maestro.rotation.y=.55+su*.6;dx_.rotation.set(-su*1.5,0,.35);testa.rotation.set(su*.2,0,0)}
+ if(mossa=='salta'){maestro.position.y=-.1+Math.abs(Math.sin(k*Math.PI*3))*.55;sx.rotation.z=-.35-su*2.2;dx_.rotation.z=.35+su*2.2}
+ if(mossa=='no'){testa.rotation.y=Math.sin(t/80)*.6*su;sx.rotation.set(-su*1.2,0,-.1);dx_.rotation.set(-su*1.2,0,.1)}
+ if(mossa=='giro')maestro.rotation.y=.55+k*Math.PI*2;
+ for(const l of lanterne)l.rotation.z=Math.sin(t/700+l.userData.f)*.22;
+ for(const g of bambu)g.rotation.z=Math.sin(t/950+g.userData.f)*.07;
+ posti_.forEach(([x,y,z,f],q)=>{uno.position.set(x+Math.sin(t/900+f)*.6,6.4-((t/1100+y)%6.8),z);uno.rotation.set(t/500+f,t/700+f,f);uno.updateMatrix();petali.setMatrixAt(q,uno.matrix)});petali.instanceMatrix.needsUpdate=true;
+ for(const n_ of nuvole){n_.position.x+=.004;if(n_.position.x>10)n_.position.x=-10}}
 /* ---------- avvio e ciclo ---------- */
 LIVELLI.forEach((_,k)=>$('#liv').insertAdjacentHTML('beforeend',`<div class="l">${k+1}</div>`));
 $('#avanti').onclick=()=>{$('#avanti').hidden=true;
@@ -175,7 +218,7 @@ const ciclo=t=>{const dt=Math.min((t-t0)/1000,.05);t0=t;
  for(const p of pezzi)if(!p.userData.fissa&&!p.userData.cella&&p!==preso)p.position.y=Math.abs(Math.sin(t/260))*.25;
  if(performance.now()<mostraGong){anello.visible=true;anello.position.set(gong.position.x,.85,gong.position.z);anello.quaternion.copy(cam.quaternion);anello.scale.setScalar(1.3+Math.sin(t/120)*.25);gong.userData.d.rotation.x=Math.sin(t/110)*.3}
  if(!occupato&&!preso&&!suggerendo&&!tutorial&&performance.now()-ultimo>7000)suggerisci();
-  R.render(S,cam)};
+  vivo(t);R.render(S,cam)};
 R.compileAsync(S,cam).finally(()=>R.setAnimationLoop(ciclo));
 /* pagina nascosta: il disegno si ferma */
 document.addEventListener('visibilitychange',()=>{R.setAnimationLoop(document.hidden?null:ciclo);document.hidden?musica.pause():(ac&&!muto&&musica.play().catch(()=>{}))});
