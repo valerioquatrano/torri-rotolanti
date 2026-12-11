@@ -162,6 +162,13 @@ addEventListener('pointerup',()=>{ultimo=performance.now();if(!preso)return;cons
  if(!mosso){if(p.userData.cella){gira(p,(p.userData.dir+1)%4);nota(500,.12,'square',.1,800)}else nota(300,.1,'sine',.15);return}
  const i=Math.round(p.position.x/P+1.5),j=Math.round(p.position.z/P+1.5);
  if(i>=0&&i<4&&j>=0&&j<4&&!cella(i,j)&&!(i==liv.gong[0]&&j==liv.gong[1])){metti(p,i,j);nota(160,.18,'sine',.3,90)}else{aCasa(p);nota(250,.2,'sine',.12,120)}});
+/* ---------- vista libera: si trascina lo sfondo per girare attorno al tavolo a 360 gradi (Valerio 11/12/2026: senza rotazione non si vede cosa c'è dietro le torri) ---------- */
+const MIRA=new T.Vector3(0,1,1.4),VISTA0={az:Math.atan2(4,12.6),el:Math.atan2(11,Math.hypot(4,12.6))},DIST=17;let az=VISTA0.az,el=VISTA0.el,orb=null;
+function vista(){cam.position.set(MIRA.x+DIST*Math.cos(el)*Math.sin(az),MIRA.y+DIST*Math.sin(el),MIRA.z+DIST*Math.cos(el)*Math.cos(az));cam.lookAt(MIRA)}
+R.domElement.addEventListener('pointerdown',e=>{if(preso)return;orb={x:e.clientX,y:e.clientY,az,el,m:false};R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointermove',e=>{if(!orb||preso)return;const dx=e.clientX-orb.x,dy=e.clientY-orb.y;if(!orb.m&&Math.hypot(dx,dy)<9)return;orb.m=true;az=orb.az-dx*.008;el=Math.min(1.3,Math.max(.35,orb.el+dy*.006));vista()});
+addEventListener('pointerup',()=>{orb=null});
+R.domElement.addEventListener('dblclick',()=>{az=VISTA0.az;el=VISTA0.el;vista()});
 /* ---------- tutorial: il guanto risolve un esempio diverso ---------- */
 const schermo=v=>{const q=v.clone().project(cam);return[(q.x+1)/2*innerWidth,(1-q.y)/2*innerHeight]};
 function mano(v,ms=800){const [x,y]=schermo(v),m=$('#mano');m.style.display='block';m.style.left=(x-35)+'px';m.style.top=(y-6)+'px';return attesa(ms+150)}
