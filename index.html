@@ -14,19 +14,30 @@ button{position:fixed;border:4px solid #2C2C2C;background:#f3dfb6;cursor:pointer
 #avanti{left:50%;top:46%;transform:translate(-50%,-50%);width:190px;height:150px;border-radius:30px;background:#ffc300;animation:luce 1.4s infinite}
 #avanti[hidden]{display:none}
 @keyframes luce{50%{box-shadow:0 0 0 16px #fff9,0 0 50px 20px #fff2b0}}
-#mano{position:fixed;width:90px;height:110px;pointer-events:none;left:0;top:0;transition:left .8s,top .8s,transform .15s;display:none}
+#mano{z-index:3;position:fixed;width:90px;height:110px;pointer-events:none;left:0;top:0;transition:left .8s,top .8s,transform .15s;display:none}
 #salta{right:22px;bottom:22px;width:128px;height:100px;border-radius:22px;background:#ffc300;animation:luce 1.4s infinite}
 #salta[hidden],#indica[hidden]{display:none}
 #indica{position:fixed;right:170px;bottom:36px;pointer-events:none;animation:spinge .7s infinite alternate}
 @keyframes spinge{to{transform:translateX(16px)}}
 #muto,#avanti,#salta,#indica,#premio{z-index:2}
-#premio{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);display:none}
+#premio{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);display:none;animation:arriva .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes arriva{from{transform:translate(-50%,-50%) scale(0) rotate(-200deg)}}
+#rivedi{right:30px;top:104px;width:62px;height:62px;border-radius:14px;z-index:2}#rivedi[hidden],#fum[hidden]{display:none}
+.luce{position:fixed;left:0;top:0;border:5px solid #ffd21f;border-radius:34px;pointer-events:none;box-sizing:border-box;display:none;z-index:2;box-shadow:0 0 0 3px #2C2C2C55,0 0 18px 6px #fff2b0aa;animation:pulsa 1.4s infinite}
+.luce.forte{border-width:11px;box-shadow:0 0 0 5px #2C2C2C,0 0 24px 10px #ffd21f;animation:pulsa .55s infinite}
+@keyframes pulsa{50%{transform:scale(1.09)}}
+#ov{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#fum{position:fixed;left:50%;top:72px;transform:translateX(-50%);max-width:70vw;text-align:center;background:#fff7e3;color:#3a2a1a;border:4px solid #2C2C2C;border-radius:20px;padding:6px 22px;font-size:26px;font-weight:700;box-shadow:5px 6px 0 #0003;pointer-events:none;z-index:2}
 </style>
 <div id="liv"></div>
 <button id="salta" hidden aria-label="salta la presentazione"><svg viewBox="0 0 100 70" width="86"><path d="M8 10l34 25L8 60zM48 10l34 25-34 25zM86 10h8v50h-8z" fill="#2C2C2C"/></svg></button>
 <svg id="indica" hidden viewBox="0 0 120 70" width="120"><path d="M4 28h72V8l40 27-40 27V42H4z" fill="#c2128f" stroke="#fff" stroke-width="5"/></svg>
 <button id="muto" aria-label="musica"><svg viewBox="0 0 60 60"><path d="M10 23h9l13-11v36L19 37h-9z" fill="#2C2C2C"/><path id="onde" d="M39 20q9 10 0 20M45 13q16 17 0 34" stroke="#2C2C2C" stroke-width="4" fill="none"/><path id="barra" d="M38 22l16 16M54 22L38 38" stroke="#d62828" stroke-width="5" style="display:none"/></svg></button>
 <button id="avanti" aria-label="avanti"><svg viewBox="0 0 100 70" width="130"><path d="M8 24h48V6l38 29-38 29V46H8z" fill="#2C2C2C"/></svg></button>
+<button id="rivedi" hidden aria-label="rivedi la spiegazione"><svg viewBox="0 0 60 60"><path d="M24 16q5-5 9 1v17l4-2q6-2 7 4 7-2 7 5 6 0 5 6l-3 10q-2 6-8 6H31q-5-1-9-6L12 43q-2-7 5-6l7 6z" fill="#fff" stroke="#2C2C2C" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 22a15 15 0 0 1 28-10M43 3v11H32" fill="none" stroke="#c2128f" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+<svg id="ov"><path id="fr" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path id="fr2" fill="none" stroke="#c2128f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="luce"></div><div class="luce"></div><div class="luce"></div>
+<div id="fum" hidden></div>
 <svg id="mano" viewBox="0 0 90 110"><path d="M30 8q9-8 16 2v40l6-4q9-3 11 7 11-4 12 8 11-1 10 11l-4 22q-3 12-14 13H44q-9-1-15-10L8 66q-4-12 8-12l14 12z" fill="#fff" stroke="#2C2C2C" stroke-width="5" stroke-linejoin="round"/></svg>
 <svg id="premio" viewBox="0 0 200 240" width="300"><path d="M60 0h30l20 90H80zM140 0h-30L90 90h30z" fill="#e2463c" stroke="#2C2C2C" stroke-width="4"/><circle cx="100" cy="150" r="82" fill="#ffc300" stroke="#2C2C2C" stroke-width="6"/><path d="M52 190v-76h32v76zM88 190v-52h32v52zM124 190v-28h30v28z" fill="#c8985f" stroke="#2C2C2C" stroke-width="4"/><path d="M60 110l92 48" stroke="#2C2C2C" stroke-width="5" stroke-dasharray="8 7" fill="none"/><circle cx="68" cy="100" r="15" fill="#b9c9e6" stroke="#2C2C2C" stroke-width="4"/></svg>
 <script type="module" src="intro.js"></script>
@@ -86,28 +97,35 @@ const anello=add(new T.TorusGeometry(.6,.07,10,40),new T.MeshBasicMaterial({colo
 function tratteggio(color){const l=new T.Group();for(let k=0;k<16;k++){const lato=k>>2,t=-.52+(k%4)*.34+.05,m=add(new T.BoxGeometry(lato%2?.07:.2,.06,lato%2?.2:.07),new T.MeshBasicMaterial({color}),0,0,0,l);m.position.set(lato%2?(lato==1?.62:-.62):t,.08,lato%2?t:(lato?.62:-.62));m.castShadow=false}S.add(l);return l}
 function punto(){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.font='900 110px Segoe UI';q.textAlign='center';q.fillStyle='#c2128f';q.fillText('?',64,104);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.renderOrder=9;return s}
 /* ---------- livelli (1, 6 e 11 del PDF) ---------- col,riga,altezza,direzione 0=destra 1=su 2=sinistra 3=giù */
-const TUTORIAL={fisse:[[1,3,2,1]],posti:[[1,2,1,1]],gong:[1,1],partenza:0,vassoio:[1]};
+/* quadro dimostrativo del tutorial: due torri da mettere, diverso dal primo quadro del bambino */
+const TUTORIAL={fisse:[[0,1,3,0]],posti:[[1,1,2,3],[1,2,1,0]],gong:[2,2],partenza:0,vassoio:[1,2]};
 const LIVELLI=[{"fisse":[[1,0,3,3],[1,1,2,3]],"posti":[[1,2,1,3]],"gong":[1,3],"vassoio":[1]},{"fisse":[[1,2,3,1],[1,1,2,0]],"posti":[[2,1,1,3]],"gong":[2,2],"vassoio":[1]},{"fisse":[[2,3,4,1],[2,2,3,1],[2,1,2,0]],"posti":[[3,1,1,3]],"gong":[3,2],"vassoio":[1]}];
 const SFIDE=[[{"fisse":[[0,1,4,3],[0,2,3,0]],"posti":[[1,2,2,0],[2,2,1,0]],"gong":[3,2],"vassoio":[1,2]},{"fisse":[[1,3,4,2],[0,2,2,1]],"posti":[[0,3,3,1],[0,1,1,0]],"gong":[1,1],"vassoio":[1,3]},{"fisse":[[2,3,5,2],[1,1,2,1],[1,0,1,2]],"posti":[[1,3,4,1],[1,2,3,1]],"gong":[0,0],"vassoio":[3,4]},{"fisse":[[2,2,5,3],[2,3,4,2],[0,3,2,1]],"posti":[[1,3,3,2],[0,2,1,0]],"gong":[1,2],"vassoio":[3,1]},{"fisse":[[2,0,5,0],[3,0,4,3],[2,2,1,0]],"posti":[[3,1,3,2],[2,1,2,3]],"gong":[3,2],"vassoio":[3,2]}],[{"fisse":[[3,0,5,2],[0,1,1,0]],"posti":[[2,0,4,2],[1,0,3,2],[0,0,2,3]],"gong":[1,1],"vassoio":[3,2,4]},{"fisse":[[1,0,5,0],[0,1,1,1]],"posti":[[2,0,4,3],[2,1,3,2],[1,1,2,2]],"gong":[0,0],"vassoio":[4,3,2]},{"fisse":[[3,3,6,2],[2,3,5,2],[1,0,1,2]],"posti":[[1,3,4,1],[1,2,3,1],[1,1,2,1]],"gong":[0,0],"vassoio":[3,4,2]},{"fisse":[[0,1,6,1],[0,0,5,0],[2,2,1,1]],"posti":[[1,0,4,3],[1,1,3,3],[1,2,2,0]],"gong":[2,1],"vassoio":[2,4,3]},{"fisse":[[0,3,6,0],[1,2,4,0],[3,1,1,3]],"posti":[[1,3,5,1],[2,2,3,1],[2,1,2,0]],"gong":[3,2],"vassoio":[5,2,3]}],[{"fisse":[[1,0,5,3]],"posti":[[1,1,4,0],[2,1,3,0],[3,1,2,1],[3,0,1,2]],"gong":[2,0],"vassoio":[4,2,1,3]},{"fisse":[[1,0,5,2]],"posti":[[0,0,4,3],[0,1,3,0],[1,1,2,0],[2,1,1,1]],"gong":[2,0],"vassoio":[6,1,4,2,3]},{"fisse":[[3,0,6,3],[0,1,2,1]],"posti":[[3,1,5,2],[2,1,4,2],[1,1,3,2],[0,0,1,0]],"gong":[1,0],"vassoio":[5,4,1,3]},{"fisse":[[2,2,6,0],[1,3,2,1]],"posti":[[3,2,5,3],[3,3,4,2],[2,3,3,2],[1,2,1,2]],"gong":[0,2],"vassoio":[1,4,5,3]},{"fisse":[[2,0,6,0]],"posti":[[3,0,5,3],[3,1,4,2],[2,1,3,2],[1,1,2,1],[1,0,1,2]],"gong":[0,0],"vassoio":[5,3,4,2,1]}]];
-const SEZIONI=[LIVELLI,...SFIDE];
+/* il gong non sta mai davanti a un posto rosa: il quadro si gira sul tavolo (stesso enigma, altra direzione) */
+const davanti=l=>l.posti.some(([i,j])=>l.gong[0]==i&&l.gong[1]==j+1);
+const girato=l=>{const c=([i,j,h,d])=>[3-j,i,h,(d+3)%4];return{...l,fisse:l.fisse.map(c),posti:l.posti.map(c),gong:[3-l.gong[1],l.gong[0]]}};
+const libero_=l=>{let q=l;for(let k=0;k<4&&davanti(q);k++)q=girato(q);return q};
+const SEZIONI=[LIVELLI,...SFIDE].map(s=>s.map(libero_));
+/* la prima dimostrazione è corta: una torre, un errore, un tocco, vittoria (il resto si impara giocando o con la mano) */
+const BREVE={fisse:[[0,2,2,0]],posti:[[1,2,1,1]],gong:[1,1],partenza:0,vassoio:[1]};
 let versoGong=1,sez=0,inPremio=false; /* sez 0 = palestra (sfondo blu), 1-3 = le sfide */
 const ICONE=['<path d="M12 36h16V24H12zM14 22h12V12H14zM16 10h8V4h-8z" fill="#2C2C2C"/>','<path d="M16 3h8v5h-8z" fill="#2C2C2C"/><ellipse cx="20" cy="21" rx="13" ry="13" fill="#e2463c"/><path d="M16 34h8v5h-8z" fill="#2C2C2C"/>','<path d="M4 32q8-20 17-8t13-14l1 9 5 4-8 3q-8 20-18 7t-10-1z" fill="#2f7d45"/><circle cx="31" cy="18" r="2.5" fill="#111"/>','<g stroke="#c2128f" stroke-width="4"><path d="M20 3v10M20 27v10M3 20h10M27 20h10M8 8l7 7M25 25l7 7M32 8l-7 7M15 25l-7 7"/></g>'];
 const PRIMA=SEZIONI.map((_,s)=>SEZIONI.slice(0,s).flat().length); /* un contatore solo, da 1 a 18: non riparte mai da capo */
 function conta(){$('#liv').innerHTML=SEZIONI.map((L,s)=>`<div class="s${s<sez?' fatto':s==sez?' ora':''}"><svg viewBox="0 0 40 40">${ICONE[s]}</svg></div>`+L.map((_,k)=>`<div class="l${s<sez||s==sez&&k<n?' fatto':s==sez&&k==n?' ora':''}">${PRIMA[s]+k+1}</div>`).join('')).join('')} /* da che parte arriva la biglia: il gong sta di fronte (Valerio 11/12/2026: «deve stare di fronte») */
 /* l'ultima rampa della soluzione è quella alta 1 che guarda la casella del gong */
 const arrivo=l=>[...l.fisse,...l.posti].find(([i,j,h,d])=>h==1&&i+DIRS[d][0]==l.gong[0]&&j+DIRS[d][1]==l.gong[1])[3];
-let liv=null,n=-1,pezzi=[],segni=[],occupato=true,tutorial=false,errore=null;
+let liv=null,n=-1,pezzi=[],segni=[],occupato=true,tutorial=false,errore=null,guida=false,portata=null;
 const cella=(i,j)=>pezzi.find(p=>p.userData.cella&&p.userData.cella[0]==i&&p.userData.cella[1]==j);
 function metti(p,i,j){const [x,z]=pos(i,j);p.userData.cella=[i,j];p.position.set(x,0,z);p.scale.setScalar(1)}
 function aCasa(p){p.userData.cella=null;p.position.set(...p.userData.casa);p.scale.setScalar(.65)}
 function cima(p){const [x,z]=pos(...p.userData.cella);return new T.Vector3(x,p.userData.h*H+.72,z)}
-function carica(l){liv=l;turno++;for(const p of pezzi)S.remove(p);for(const s of segni)S.remove(s);pezzi=[];segni=[];errore=null;
+function carica(l){liv=l;aiuto=null;turno++;for(const p of pezzi)S.remove(p);for(const s of segni)S.remove(s);pezzi=[];segni=[];errore=null;
  for(const [i,j,h,d] of l.fisse){const p=torre(h,d);p.userData.fissa=true;metti(p,i,j);pezzi.push(p)}
  l.vassoio.forEach((h,k)=>{const p=torre(h,0);p.userData.casa=[(k-(l.vassoio.length-1)/2)*Math.min(2.2,5.4/l.vassoio.length),0,ZV];aCasa(p);pezzi.push(p)});
  for(const [i,j] of l.posti){const [x,z]=pos(i,j),t=tratteggio('#c2128f'),q=punto();t.position.set(x,0,z);q.position.set(x,.75,z);q.userData.c=[i,j];segni.push(t,q);S.add(q)}
  const [gx,gz]=pos(...l.gong);gong.position.set(gx,0,gz);versoGong=arrivo(l);gong.rotation.y=versoGong%2?0:70*Math.PI/180; /* di fronte alla rampa, girato di 20 gradi verso il bambino se no si vede di taglio */biglia.position.copy(cima(pezzi[l.partenza||0]));biglia.rotation.set(0,.4,0);biglia.scale.set(1,1,1);
  ultimo=performance.now();scopo();/* l'annuncio solo al primo livello di ogni parte */
- setTimeout(()=>{if(tutorial||liv!==l)return;const id=n==0?['inizio1','inizio3','inizio1','inizio2'][sez]:sez==3&&n==1?'extra':null;if(id)appena(id)},700);conta()}
+ setTimeout(()=>{if(tutorial||guida||liv!==l)return;const id=sez==0&&n==1?'t13':sez==0&&n==2?'t14':n==0?['inizio1','inizio3','inizio1','inizio2'][sez]:sez==3&&n==1?'extra':null;if(id)appena(id)},700);conta()}
 /* ---------- animazioni ---------- */
 let ultimo=0,suggerendo=false,mostraGong=0;
 function scopo(){mostraGong=performance.now()+2600;[392,587].forEach(f=>nota(f,.9,'sine',.12))}
@@ -115,7 +133,7 @@ const anim=[];const vai=(durata,f)=>new Promise(ok=>anim.push({t0:performance.no
 const attesa=ms=>vai(ms,()=>{});
 const volo=(a,b,ms,alto=0)=>vai(ms,k=>{biglia.position.lerpVectors(a,b,k);biglia.position.y+=Math.sin(k*Math.PI)*alto;biglia.rotation.z=-k*6.28*Math.sign(b.x-a.x||1)});
 function rosso(i,j){const t=tratteggio('#d62828'),[x,z]=i<0||i>3||j<0||j>3?[(i-1.5)*P,(j-1.5)*P]:pos(i,j);t.position.set(x,.1,z);segni.push(t)}
-const coriandoli=[];const cq=new T.BoxGeometry(.13,.13,.03),cm=['#e2463c','#ffc300','#3fa9e0','#6dbb45','#a763c4'].map(c=>new T.MeshBasicMaterial({color:c}));
+const coriandoli=[];const cq=new T.BoxGeometry(.2,.2,.04),cm=['#e2463c','#ffc300','#3fa9e0','#6dbb45','#a763c4'].map(c=>new T.MeshBasicMaterial({color:c}));
 function festa(quanti,da){for(let k=0;k<quanti;k++){const m=new T.Mesh(cq,cm[k%5]);m.position.copy(da);m.userData.v=[(Math.random()-.5)*7,4+Math.random()*6,(Math.random()-.5)*7];S.add(m);coriandoli.push(m)}}
 async function rotola(){occupato=true;anello.visible=false;let p=pezzi[liv.partenza||0];
  for(let passi=0;passi<8;passi++){
@@ -129,20 +147,22 @@ async function rotola(){occupato=true;anello.visible=false;let p=pezzi[liv.parte
    errore='alto1';rosso(a,b);await volo(bordo,new T.Vector3(g.x+dx*3,.36,g.z+dz*3),800,2.5);return sbagliato('boom2')}
   const q=a>=0&&a<4&&b>=0&&b<4?cella(a,b):null;
   if(q&&q.userData.h==h-1){await volo(bordo,cima(q),330,.25);p=q;continue}
-  if(!q){errore=unaDi('vuoto1','vuoto2');rosso(a,b);await volo(bordo,new T.Vector3((a-1.5)*P,.36,(b-1.5)*P),550,.5);biglia.scale.set(1.35,.55,1.35);return sbagliato('boom1')}
+  if(!q){errore=unaDi('vuoto1','vuoto2');rosso(a,b);await volo(bordo,new T.Vector3((a-1.5)*P+dx*.55,.36,(b-1.5)*P+dz*.55),550,.5);biglia.scale.set(1.35,.55,1.35);return sbagliato('boom1')}
   errore=q.userData.h>=h?unaDi('su1','su2'):'salto1';rosso(a,b);const [qx,qz]=pos(a,b),muro=new T.Vector3(qx-dx*.8,Math.min(bordo.y,q.userData.h*H),qz-dz*.8);
-  await volo(bordo,muro,250);await volo(muro,new T.Vector3(da.x,da.y,da.z),600,1);return sbagliato('boom3')}
+  await volo(bordo,muro,250);await volo(muro,cima(pezzi[liv.partenza||0]),650,1.2);return sbagliato('boom3')}
 }
-async function sbagliato(n){maestroFa('no');suono(n,.6);const frase=errore;setTimeout(()=>appena(frase),450);nota(320,.7,'sawtooth',.12,70);await attesa(2200);ultimo=performance.now()-3000;
+function botto(){const col=['#fff7e3','#ffc300','#8a5a30'].map(c=>new T.MeshBasicMaterial({color:c}));for(let k=0;k<36;k++){const m=new T.Mesh(cq,col[k%3]),a=Math.random()*6.3,v=1+Math.random()*4;m.scale.setScalar(1.6);m.position.copy(biglia.position);m.userData.v=[Math.cos(a)*v,1+Math.random()*5,Math.sin(a)*v];S.add(m);coriandoli.push(m)}}
+async function sbagliato(n){botto();if(tutorial)errore=liv===TUTORIAL?'su2':'vuoto1';maestroFa('no');suono(n,.6);aiuto=pezzi.find(p=>!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir))||null;const frase=errore;setTimeout(()=>appena(frase),450);nota(320,.7,'sawtooth',.12,70);await attesa(2200);ultimo=performance.now()-3000;
  for(const s of segni.splice(liv.posti.length*2))S.remove(s);
  for(const p of pezzi)if(!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir)){aCasa(p);gira(p,0)}
- biglia.scale.set(1,1,1);biglia.position.copy(cima(pezzi[liv.partenza||0]));occupato=false}
-async function vittoria(g){suono('gong',.9);maestroFa('salta');/* niente bambini che applaudono: la terza voce dice «bravo», poi il senpai spiega (Valerio 11/12/2026) */const detto=tutorial?['fermo1']:[unaDi('b1','b2','b3')];setTimeout(()=>appena(...detto),700);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>2)suono('boom1',.5);
+ biglia.scale.set(1,1,1);biglia.position.copy(cima(pezzi[liv.partenza||0]));if(guida)aiuto=null;occupato=false;if(aiuto&&!tutorial)appena('t12')}
+async function vittoria(g){aiuto=null;suono('gong',.9);maestroFa('salta');/* niente bambini che applaudono: la terza voce dice «bravo», poi il senpai spiega (Valerio 11/12/2026) */const prova_=tutorial,detto=prova_?null:unaDi('b1','b2','b3');setTimeout(()=>prova_?spiega('t16'):appena(detto),700);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>2)suono('boom1',.5);
  const base=pezzi.map(p=>p.position.y);
  await vai(2200+forza*300,k=>{gong.userData.d.rotation.x=Math.sin(k*40)*.5*(1-k);biglia.position.y=g.y+Math.abs(Math.sin(k*12))*(.5+forza*.2);biglia.rotation.y=k*12*forza;
   if(forza>1)pezzi.forEach((p,i)=>{if(p.userData.cella)p.position.y=base[i]+Math.abs(Math.sin(k*14+i))*.35*(forza-1)*(1-k)})});
  gong.userData.d.rotation.x=0;
- if(tutorial){tutorial=false;n=0;carica(LIVELLI[0]);occupato=false;return}
+ if(tutorial)return; /* nel tutorial va avanti la dimostrazione */
+ guida=false;luci=[];freccia=null;
  document.querySelectorAll('.l.ora').forEach(e=>e.className='l fatto');
  await lezione()}
 /* dopo ogni livello una piccola lezione di gravità, animata e detta; poi il pulsante per andare avanti */
@@ -152,7 +172,7 @@ const ray=new T.Raycaster(),mouse=new T.Vector2(),suolo=new T.Plane(new T.Vector
 function raggio(e){mouse.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(mouse,cam)}
 const colpito=o=>ray.intersectObject(o,true).length>0;
 let preso=null,mosso=false,inizio=null,prima=null;
-R.domElement.addEventListener('pointerdown',e=>{if(occupato)return;ultimo=performance.now();$('#mano').style.display='none';mostraGong=0;raggio(e);
+R.domElement.addEventListener('pointerdown',e=>{if(occupato)return;aiuto=null;ultimo=performance.now();$('#mano').style.display='none';mostraGong=0;raggio(e);
  if(colpito(biglia)){if(pezzi.filter(p=>!p.userData.fissa&&p.userData.cella).length==liv.posti.length)rotola();else nota(200,.2,'square',.08);return}
  const h=ray.intersectObjects(pezzi.filter(p=>!p.userData.fissa),true)[0];if(!h)return;
  let o=h.object;while(!pezzi.includes(o))o=o.parent;preso=o;mosso=false;inizio=[e.clientX,e.clientY];prima=o.userData.cella;R.domElement.setPointerCapture(e.pointerId)});
@@ -165,7 +185,7 @@ addEventListener('pointerup',()=>{ultimo=performance.now();if(!preso)return;cons
 /* ---------- vista libera: si trascina lo sfondo per girare attorno al tavolo a 360 gradi (Valerio 11/12/2026: senza rotazione non si vede cosa c'è dietro le torri) ---------- */
 const MIRA=new T.Vector3(0,1,1.4),VISTA0={az:Math.atan2(4,12.6),el:Math.atan2(11,Math.hypot(4,12.6))},DIST=17;let az=VISTA0.az,el=VISTA0.el,orb=null;
 function vista(){cam.position.set(MIRA.x+DIST*Math.cos(el)*Math.sin(az),MIRA.y+DIST*Math.sin(el),MIRA.z+DIST*Math.cos(el)*Math.cos(az));cam.lookAt(MIRA)}
-R.domElement.addEventListener('pointerdown',e=>{if(preso)return;orb={x:e.clientX,y:e.clientY,az,el,m:false};R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointerdown',e=>{if(preso||tutorial)return;orb={x:e.clientX,y:e.clientY,az,el,m:false};R.domElement.setPointerCapture(e.pointerId)});
 R.domElement.addEventListener('pointermove',e=>{if(!orb||preso)return;const dx=e.clientX-orb.x,dy=e.clientY-orb.y;if(!orb.m&&Math.hypot(dx,dy)<9)return;orb.m=true;az=orb.az-dx*.008;el=Math.min(1.3,Math.max(.35,orb.el+dy*.006));vista()});
 addEventListener('pointerup',()=>{orb=null});
 R.domElement.addEventListener('dblclick',()=>{az=VISTA0.az;el=VISTA0.el;vista()});
@@ -173,17 +193,92 @@ R.domElement.addEventListener('dblclick',()=>{az=VISTA0.az;el=VISTA0.el;vista()}
 const schermo=v=>{const q=v.clone().project(cam);return[(q.x+1)/2*innerWidth,(1-q.y)/2*innerHeight]};
 function mano(v,ms=800){const [x,y]=schermo(v),m=$('#mano');m.style.display='block';m.style.left=(x-35)+'px';m.style.top=(y-6)+'px';return attesa(ms+150)}
 const tocco=async()=>{const m=$('#mano');m.style.transform='scale(.75)';nota(600,.1,'square',.1);await attesa(220);m.style.transform='';await attesa(300)};
-async function mostra(){tutorial=true;occupato=true;sez=0;n=-1;carica(TUTORIAL);const p=pezzi[pezzi.length-1],[i,j]=TUTORIAL.posti[0],[x,z]=pos(i,j);
- await attesa(900);await mano(p.position.clone().setY(.8));await tocco();
- const a=p.position.clone(),b=new T.Vector3(x,0,z);$('#mano').style.transition='none';
- await vai(1300,k=>{p.position.lerpVectors(a,b,k);p.position.y=Math.sin(k*Math.PI)*1.5;mano(p.position.clone().setY(p.position.y+.8),0)});$('#mano').style.transition='';metti(p,i,j);nota(160,.18,'sine',.3,90);await attesa(600);
- for(let d=1;d<=TUTORIAL.posti[0][3];d++){await mano(p.position.clone().setY(.8),300);await tocco();gira(p,d);nota(500,.12,'square',.1,800);await attesa(400)}
- await mano(biglia.position);await tocco();$('#mano').style.display='none';rotola()}
+/* le frasi del tutorial e della prima prova: scritte nel fumetto e sempre dette a voce (registra-voci.py) */
+const FRASI={su2:'In salita no! Serve un gradino giù.',t1:'Guarda bene: ti insegno il gioco.',t2:'La biglia parte dalla torre più alta.',t3:'La biglia va dove punta la freccia.',t4:'Il gong suona se colpito davanti.',t5:'Trascina la torre sul posto rosa.',t6:'Tocca la torre: la freccia gira.',t7:'Ogni tocco la gira ancora.',t8:'La biglia scende un gradino alla volta.',t9:'Le torri già sul tavolo stanno ferme.',t10:'Proviamo con la freccia sbagliata.',t11:'Tocca la biglia e parte!',t12:'La torre sbagliata torna giù: rimettila.',t13:'Trascina fuori una torre per toglierla.',t14:'Trascina il tavolo per guardare dietro.',t15:'Due tocchi veloci e torna dritto.',t16:'Il gong suona: hai vinto!',t17:'Poi premi la freccia gialla.',t18:'Questo pulsante spegne musica e voci.',t19:'La mano ti fa rivedere tutto.',t20:'Adesso prova tu!',g1:'Prendi la torre che brilla.',g2:'Portala sul posto rosa.',g3:'Tocca finché la freccia guarda il gong.',g4:'Adesso tocca la biglia!'};
+const finitaFrase=async()=>{while(voce)await attesa(100)};
+async function spiega(id){await finitaFrase();if(!saltata)await parla(id)}
+/* luci (cornici gialle), freccia della discesa: seguono le cose anche se la vista gira */
+let luci=[],freccia=null,forte=false,gesto=null,gestoVisto=false,aiuto=null,meta=null;
+/* guanto che ripete il gesto: un tocco, oppure il trascinamento da «da» ad «a» */
+function disegnaGesto(){const m=$('#mano');if(!gesto){if(gestoVisto){gestoVisto=false;m.style.display='none';m.style.transition=m.style.transform=''}return}
+ gestoVisto=true;const t=performance.now();let [x,y]=gesto.da(),giu=t%1100<300;
+ if(gesto.a){const q=(t%2200)/2200,k=Math.min(Math.max((q-.2)/.55,0),1),[a,b]=gesto.a();x+=(a-x)*k;y+=(b-y)*k;giu=q>.1&&q<.85}
+ m.style.transition='none';m.style.display='block';m.style.left=x-35+'px';m.style.top=y-6+(giu?0:16)+'px';m.style.transform=giu?'scale(.78)':''}
+const perUnita=()=>innerHeight/(cam.top-cam.bottom);
+const suTorre=p=>()=>{const k=p.scale.x,h=p.userData.h*H+.75,[x,y]=schermo(p.position.clone().setY(p.position.y+h*k/2)),u=perUnita()*k;return[x,y,1.75*u,(h*.85+.75)*u]};
+const suPosto=(i,j)=>()=>{const [a,b]=pos(i,j),[x,y]=schermo(new T.Vector3(a,0,b)),u=perUnita();return[x,y,1.8*u,1.35*u]};
+const suBiglia=()=>{const [x,y]=schermo(biglia.position),u=perUnita();return[x,y,1.15*u,1.15*u]};
+const suGong=()=>{const [x,y]=schermo(gong.position.clone().setY(.85)),u=perUnita();return[x,y,1.8*u,1.9*u]};
+const suBottone=q=>()=>{const r=$(q).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2,r.width-14,r.height-14]};
+function disegnaLuci(){const div=document.querySelectorAll('.luce');
+ div.forEach((d,k)=>{const f=luci[k];if(!f){d.style.display='none';return}const [x,y,w0,h0]=f(),w=w0+26,h=h0+26;d.style.display='block';d.classList.toggle('forte',forte);Object.assign(d.style,{left:x-w/2+'px',top:y-h/2+'px',width:w+'px',height:h+'px'})});
+ let d='',d2='';if(freccia&&freccia.userData.cella){const [dx,dz]=DIRS[freccia.userData.dir],c=cima(freccia),A=schermo(c.clone().add(new T.Vector3(dx*.55,0,dz*.55))),B_=schermo(c.clone().add(new T.Vector3(dx*2.2,-.55,dz*2.2))),an=Math.atan2(B_[1]-A[1],B_[0]-A[0]),p=(q,l)=>(B_[0]+Math.cos(an+q)*l)+' '+(B_[1]+Math.sin(an+q)*l);d=d2=`M${A}L${B_}M${p(2.5,30)}L${B_}L${p(-2.5,30)}`}
+ /* dove deve guardare: tratteggio verde dalla torre fino al gong */
+ if(meta){const A=schermo(cima(meta).setY(meta.userData.h*H+.55)),B_=schermo(gong.position.clone().setY(1)),an=Math.atan2(B_[1]-A[1],B_[0]-A[0]),p=(q,l)=>(B_[0]+Math.cos(an+q)*l)+' '+(B_[1]+Math.sin(an+q)*l);d=d2=`M${A}L${B_}M${p(2.5,28)}L${B_}L${p(-2.5,28)}`}
+ $('#fr2').setAttribute('stroke',meta?'#1f8f3a':'#c2128f');for(const q of['#fr','#fr2'])$(q).setAttribute('stroke-dasharray',meta?'16 14':'none');
+ $('#fr').setAttribute('d',d);$('#fr2').setAttribute('d',d2)}
+/* ---------- tutorial: il gioco risolve un quadro intero e mostra ogni cosa che si può fare ---------- */
+async function trascina(p,fine,ms=1300){const v=p.position.clone().setY(.8);await mano(v,500);await tocco();portata=p;p.userData.cella=null;const a=p.position.clone(),s0=p.scale.x;$('#mano').style.transition='none';
+ await vai(ms,k=>{p.position.lerpVectors(a,fine,k);p.position.y=Math.sin(k*Math.PI)*1.6;p.scale.setScalar(s0+(1-s0)*k);mano(p.position.clone().setY(p.position.y+.8),0)});$('#mano').style.transition='';portata=null}
+async function posa(p,k){const [i,j]=liv.posti[k],[x,z]=pos(i,j);await trascina(p,new T.Vector3(x,0,z));metti(p,i,j);nota(160,.18,'sine',.3,90)}
+async function gira1(p){await mano(p.position.clone().setY(p.userData.h*H*.6+.5),350);await tocco();gira(p,(p.userData.dir+1)%4);nota(500,.12,'square',.1,800);await attesa(450)}
+async function tocca_biglia(){await mano(biglia.position);await tocco();$('#mano').style.display='none'}
+const centroCasa=p=>new T.Vector3(...p.userData.casa);
+async function mostra(rivisto){tutorial=true;occupato=true;saltata=false;zitto();guida=false;luci=[];freccia=null;forte=false;
+ az=VISTA0.az;el=VISTA0.el;vista();if(!rivisto){sez=0;n=-1}else saltaSu(true,true);carica(rivisto?TUTORIAL:BREVE);
+ const [fissa,p1,p2]=pezzi,posti=liv.posti,via=()=>{luci=[];freccia=null;$('#mano').style.display='none'};
+ const lunghi=[
+  async()=>{await attesa(600);await spiega('t1')},
+  async()=>{luci=[suBiglia,suTorre(fissa)];await spiega('t2')},
+  async()=>{luci=[suTorre(fissa)];freccia=fissa;await spiega('t3');await attesa(400)},
+  async()=>{await spiega('t9')},
+  async()=>{freccia=null;luci=[suGong];mostraGong=performance.now()+2400;await spiega('t4')},
+  async()=>{const v=spiega('t8');for(const f of[suTorre(fissa),suPosto(...posti[0]),suPosto(...posti[1]),suGong]){luci=[f];await attesa(800)}await v},
+  async()=>{luci=[suTorre(p2),suPosto(...posti[0])];const v=spiega('t5');await posa(p2,0);await v},
+  async()=>{luci=[suTorre(p2)];freccia=p2;const v=spiega('t6');await gira1(p2);await v;const w=spiega('t7');await gira1(p2);await gira1(p2);await w;await attesa(500)},
+  async()=>{freccia=null;luci=[suTorre(p1),suPosto(...posti[1])];await posa(p1,1);luci=[]},
+  async()=>{const v=spiega('t10');await v;luci=[suTorre(p1)];freccia=p1;await gira1(p1);await attesa(600)},
+  async()=>{luci=[suBiglia];await spiega('t11');await tocca_biglia();luci=[];freccia=null;await rotola();occupato=true;await finitaFrase();aiuto=null},
+  async()=>{luci=[suTorre(p1),suPosto(...posti[1])];const v=spiega('t12');await posa(p1,1);luci=[suTorre(p1)];freccia=p1;await v;await attesa(600)},
+  async()=>{freccia=null;luci=[suTorre(p1)];const v=spiega('t13');await trascina(p1,centroCasa(p1));aCasa(p1);await v;await attesa(300);await posa(p1,1)},
+  async()=>{via();if(!rivisto)saltaSu(true,true);const v=spiega('t14'),m=$('#mano'),[x0,y0]=schermo(new T.Vector3(pos(0,3)[0],.1,pos(0,3)[1]));m.style.display='block';m.style.left=x0+'px';m.style.top=y0+'px';await attesa(900);await tocco();
+   m.style.transition='none';await vai(1500,k=>{az=VISTA0.az+k*1.1;vista();m.style.left=x0+k*innerWidth*.16+'px'});m.style.transition='';await v;await attesa(600);
+   const w=spiega('t15');await attesa(500);await tocco();await tocco();az=VISTA0.az;vista();await w;m.style.display='none'},
+  async()=>{luci=[suBiglia];await tocca_biglia();luci=[];await rotola();await finitaFrase()},
+  async()=>{$('#avanti').classList.add('lato');$('#avanti').style.pointerEvents='none';$('#avanti').hidden=false;luci=[suBottone('#avanti')];await spiega('t17')},
+  async()=>{$('#avanti').hidden=true;luci=[suBottone('#muto')];await spiega('t18')},
+  async()=>{$('#rivedi').hidden=false;luci=[suBottone('#rivedi')];await spiega('t19')},
+  async()=>{via();await spiega('t20')}];
+ const brevi=[
+  async()=>{luci=[suBiglia,suTorre(fissa)];freccia=fissa;await spiega('t3')},
+  async()=>{freccia=null;luci=[suTorre(p1),suPosto(...posti[0])];const v=spiega('t5');await posa(p1,0);await v},
+  async()=>{luci=[suBiglia];freccia=p1;const v=spiega('t11');await tocca_biglia();await v;luci=[];freccia=null;await rotola();occupato=true;await finitaFrase();aiuto=null},
+  async()=>{luci=[suTorre(p1),suPosto(...posti[0])];await posa(p1,0)},
+  async()=>{luci=[suTorre(p1)];freccia=p1;const v=spiega('t6');await gira1(p1);luci=[];$('#mano').style.display='none';await v;await attesa(900)},
+  async()=>{freccia=null;luci=[suBiglia];await tocca_biglia();luci=[];await rotola();await finitaFrase()},
+  async()=>{$('#rivedi').hidden=false;luci=[suBottone('#rivedi')];await spiega('t19')},
+  async()=>{via();await spiega('t20')}];
+ for(const passo of rivisto?lunghi:brevi){if(saltata)break;tutorial=true;occupato=true;await passo()}
+ via();$('#avanti').hidden=true;$('#avanti').classList.remove('lato');$('#avanti').style.pointerEvents='';az=VISTA0.az;el=VISTA0.el;vista();saltaSu(false);tutorial=false;ultimo=performance.now();
+ if(!rivisto){n=0;guida=true;passoGuida=null}carica(SEZIONI[sez][n]);occupato=false}
+$('#rivedi').onclick=()=>{if(occupato||tutorial||preso)return;const eraGuida=guida;mostra(true).then(()=>{guida=eraGuida;passoGuida=null})};
+/* ---------- la prima volta il bambino è accompagnato: brilla solo la cosa da toccare, dopo 15 s brilla forte ---------- */
+let passoGuida=null;
+function guidaOra(){forte=false;meta=null;
+ if(aiuto){const p=aiuto,c=p.userData.cella,posto=liv.posti.find(([i,j,h])=>h==p.userData.h);luci=[suTorre(p)];freccia=null;gesto=preso?null:c?{da:suTorre(p)}:{da:suTorre(p),a:suPosto(posto[0],posto[1])};if(!c&&!preso)luci.push(suPosto(posto[0],posto[1]));return}
+ if(tutorial){gesto=null;return}if(!guida){luci=[];freccia=null;gesto=null;return}
+ if(occupato){luci=[];freccia=null;gesto=null;passoGuida=null;return}
+ const [i,j,,d]=liv.posti[0],p=pezzi.find(q=>!q.userData.fissa),c=p.userData.cella,messa=c&&c[0]==i&&c[1]==j&&!preso;
+ const passo=messa?(p.userData.dir==d?'g4':'g3'):preso&&mosso?'g2':'g1';
+ luci=passo=='g1'?[suTorre(p),suPosto(i,j)]:passo=='g2'?[suPosto(i,j)]:passo=='g3'?[suTorre(p)]:[suBiglia];freccia=null;meta=passo=='g3'?p:null;
+ gesto=preso||passo=='g2'?null:passo=='g1'?{da:suTorre(p),a:suPosto(i,j)}:passo=='g3'?{da:()=>{const [x,y,w]=suTorre(p)();return[x+w*.45,y+14]}}:{da:suBiglia};
+ forte=performance.now()-ultimo>15000;
+ if(passo!=passoGuida){passoGuida=passo;appena(passo)}}
 /* ---------- introduzione a storia: scene dipinte (intro.js), voci dei senpai, tema epico ---------- */
 let saltata=false;
-const saltaSu=v=>{$('#salta').hidden=!v;$('#indica').toggleAttribute('hidden',!v)}; /* gli SVG non hanno .hidden */
+const saltaSu=(v,senzaFreccia)=>{$('#salta').hidden=!v;$('#indica').toggleAttribute('hidden',!v||!!senzaFreccia)}; /* gli SVG non hanno .hidden */
 $('#salta').onclick=()=>{saltata=true;saltaSu(false);zitto()};
-const STORIA=[['volo','s1'],['volo','salta'],['paese','s2'],['buio','s3'],['buio','s4'],['tu','s5'],['maestri','i1'],['maestri','i2'],['gravita','l1'],['discesa','l2'],['salita','l3'],['gradini','l4'],['suono','l5'],['maestri','i10']];
+const STORIA=[['volo','s1'],['volo','salta'],['paese','s2'],['buio','s3'],['tu','s5'],['maestri','i1'],['maestri','i2'],['gravita','l1'],['gradini','l4']];
 async function presentazione(){occupato=true;tutorial=true;saltata=false;zitto();musica.pause();sfondo=tema;tema.currentTime=0;tema.volume=.45;if(!muto)tema.play().catch(()=>{});
  intro.chi(()=>parlante);intro.scena('volo');saltaSu(true);await attesa(1800);
  for(const [sc,id] of STORIA){if(saltata)break;intro.scena(sc);await attesa(450);if(saltata)break;await parla(id);if(!saltata)await attesa(sc=='buio'?900:500)}
@@ -220,16 +315,17 @@ const bambu=[[-5.6,-1.3],[-6,-.4],[6.5,-2],[6.2,-.9],[-5.9,4.2]].map(([x,z],k)=>
 const petali=new T.InstancedMesh(new T.CircleGeometry(.09,7),new T.MeshBasicMaterial({color:'#ffb7ca',side:T.DoubleSide}),70),posti_=[...Array(70)].map(()=>[Math.random()*14-7,Math.random()*7,Math.random()*9-4,Math.random()*6]),uno=new T.Object3D();petali.frustumCulled=false;S.add(petali);
 const nuvole=[[-5,3.4,-8],[2,4,-9],[7,3,-7]].map(([x,y,z])=>{const g=new T.Group();g.position.set(x,y,z);S.add(g);for(const [a,b,r] of[[0,0,.5],[.55,-.05,.38],[-.55,-.08,.34],[.15,.22,.36]]){const m=palla(r,bianco_,a,b,0,g);m.castShadow=m.receiveShadow=false}return g});
 /* le voci: una alla volta, mai in coda; la scena non si ferma */
-const CHI={"s1": "taro", "lez1": "taro", "lez2": "kenji", "lez3": "taro", "lez4": "kenji", "lez5": "taro", "lez6": "kenji", "lez7": "taro", "lez8": "kenji", "lez9": "taro", "lez10": "kenji", "lez11": "taro", "lez12": "kenji", "lez13": "taro", "lez14": "kenji", "lez15": "taro", "lez16": "kenji", "lez17": "taro", "lez18": "kenji", "salta": "kenji", "s2": "kenji", "s3": "taro", "s4": "kenji", "s5": "taro", "i1": "taro", "i2": "kenji", "l1": "kenji", "l2": "taro", "l3": "kenji", "l4": "taro", "l5": "kenji", "i10": "taro", "inizio1": "taro", "inizio2": "kenji", "inizio3": "taro", "fermo1": "taro", "fermo2": "kenji", "fermo3": "taro", "pronta1": "kenji", "vuoto1": "kenji", "vuoto2": "taro", "su1": "kenji", "su2": "taro", "salto1": "taro", "alto1": "kenji", "taglio1": "taro", "ok1": "taro", "ok2": "kenji", "ok3": "taro", "fine": "kenji", "b1": "sensei", "b2": "sensei", "b3": "sensei", "apre1a": "taro", "apre1b": "kenji", "apre2a": "kenji", "apre2b": "taro", "apre3a": "taro", "apre3b": "kenji", "extra": "kenji", "finita1": "taro", "finita2": "kenji", "badge": "taro"};
+const CHI={"t1": "taro", "t2": "kenji", "t3": "taro", "t4": "kenji", "t5": "taro", "t6": "kenji", "t7": "kenji", "t8": "taro", "t9": "taro", "t10": "kenji", "t11": "kenji", "t12": "taro", "t13": "kenji", "t14": "taro", "t15": "kenji", "t16": "taro", "t17": "kenji", "t18": "taro", "t19": "kenji", "t20": "taro", "g1": "taro", "g2": "kenji", "g3": "taro", "g4": "kenji", "s1": "taro", "lez1": "taro", "lez2": "kenji", "lez3": "taro", "lez4": "kenji", "lez5": "taro", "lez6": "kenji", "lez7": "taro", "lez8": "kenji", "lez9": "taro", "lez10": "kenji", "lez11": "taro", "lez12": "kenji", "lez13": "taro", "lez14": "kenji", "lez15": "taro", "lez16": "kenji", "lez17": "taro", "lez18": "kenji", "salta": "kenji", "s2": "kenji", "s3": "taro", "s4": "kenji", "s5": "taro", "i1": "taro", "i2": "kenji", "l1": "kenji", "l2": "taro", "l3": "kenji", "l4": "taro", "l5": "kenji", "i10": "taro", "inizio1": "taro", "inizio2": "kenji", "inizio3": "taro", "fermo1": "taro", "fermo2": "kenji", "fermo3": "taro", "pronta1": "kenji", "vuoto1": "kenji", "vuoto2": "taro", "su1": "kenji", "su2": "taro", "salto1": "taro", "alto1": "kenji", "taglio1": "taro", "ok1": "taro", "ok2": "kenji", "ok3": "taro", "fine": "kenji", "b1": "sensei", "b2": "sensei", "b3": "sensei", "apre1a": "taro", "apre1b": "kenji", "apre2a": "kenji", "apre2b": "taro", "apre3a": "taro", "apre3b": "kenji", "extra": "kenji", "finita1": "taro", "finita2": "kenji", "badge": "taro"};
 let voce=null,parlante=null,finisci=null,prossima=performance.now()+9000,ultime={};
-function zitto(){turno++;if(voce)voce.pause();const f=finisci;finisci=null;voce=null;parlante=null;if(f)f()}
+function zitto(){turno++;$('#fum').hidden=true;if(voce)voce.pause();const f=finisci;finisci=null;voce=null;parlante=null;if(f)f()}
 /* la frase nuova non taglia mai quella in corso: parte appena finisce, la scena intanto va avanti */
 let turno=0;function appena(...ids){const mio=++turno,avvia=()=>{if(mio!=turno||!ids.length)return;if(voce)return voce.addEventListener('ended',avvia,{once:true});parla(ids.shift()).then(avvia)};avvia()}
 function parla(id){if(voce)return Promise.resolve(false);
  return new Promise(ok=>{parlante=CHI[id];if(parlante!='sensei')maestroFa(id=='ok1'||id=='ok2'||id=='ok3'||id=='fine'||id=='badge'?'salta':'indica',parlante); /* il maestro del «bravo» è solo voce: i due senpai restano a saltare */
   const a=new Audio('voci/torri-'+id+'.mp3');a.volume=1;voce=a;let chiuso=false;
   finisci=()=>{if(chiuso)return;chiuso=true;ok(true)};const fine=()=>{if(voce===a){voce=null;parlante=null;finisci=null}if(!chiuso){chiuso=true;ok(true)}};
-  a.onended=fine;a.onerror=()=>setTimeout(fine,1500);if(muto){setTimeout(fine,1800);return}const s_=sfondo,v_=s_==tema?.45:.22;s_.volume=v_*.4;a.addEventListener('ended',()=>s_.volume=v_);a.play().catch(()=>setTimeout(fine,1800));setTimeout(fine,6000)})}
+  if(FRASI[id]){$('#fum').textContent=FRASI[id];$('#fum').hidden=false;const nascondi=()=>{if(!voce||voce===a)$('#fum').hidden=true};a.addEventListener('ended',nascondi);if(muto)setTimeout(nascondi,2600)}
+  a.onended=fine;a.onerror=()=>setTimeout(fine,1500);if(muto){setTimeout(fine,FRASI[id]?2600:1800);return}const s_=sfondo,v_=s_==tema?.45:.22;s_.volume=v_*.4;a.addEventListener('ended',()=>s_.volume=v_);a.play().catch(()=>setTimeout(fine,1800));setTimeout(fine,6000)})}
 const unaDi=(...l)=>{const k=l.join(),scelte=l.filter(x=>x!=ultime[k]),x=scelte[Math.floor(Math.random()*scelte.length)]||l[0];ultime[k]=x;return x};
 /* cosa fanno: saluta, indica, salta, scuote la testa, gira */
 const DURATA={saluta:1800,indica:1900,salta:1900,no:1600,giro:1300};
@@ -263,9 +359,9 @@ const finitaVoce=async()=>{while(voce)await attesa(200)};
 async function presentaSfida(s){occupato=true;saltata=false;intro.chi(()=>parlante);intro.scena('sfida'+s);suono('gong',.6);saltaSu(true);await attesa(900);await finitaVoce(); /* la scena cambia subito, la voce aspetta */
  for(const id of APERTURE[s]){if(saltata)break;await parla(id);if(!saltata)await attesa(350)}
  saltaSu(false);intro.via();sez=s;n=0;ambiente(s);carica(SEZIONI[s][0]);occupato=false}
-async function premio(){occupato=true;turno++;intro.chi(()=>parlante);intro.scena('premio'+sez);suono(sez==3?'boom1':'gong',.8);setTimeout(()=>suono(sez==3?'boom2':'piattini',.6),1800);await finitaVoce();
- appena(unaDi('b1','b2','b3'),...[[],['finita1'],['finita2'],['fine','badge']][sez]);
- await attesa(3500);if(sez==3){$('#premio').style.display='block';setTimeout(()=>suono('boom3',.5),1500);return} /* dopo l'ultima il gioco finisce: niente pulsante per ricominciare */
+async function premio(){occupato=true;aiuto=null;guida=false;luci=[];turno++;intro.chi(()=>parlante);intro.scena('premio'+sez);suono(sez==3?'boom1':'gong',.8);setTimeout(()=>suono(sez==3?'boom2':'piattini',.6),1800);await finitaVoce();
+ appena(unaDi('b1','b2','b3'),...[[],['finita1'],['finita2'],window.EJ?['fine']:['fine','badge']][sez]); /* con il menu il badge lo annuncia la premiazione */
+ await attesa(3500);if(sez==3){$('#premio').style.display='block';setTimeout(()=>suono('boom3',.5),1500);await attesa(1500);await finitaVoce();try{localStorage.setItem('torri-finita','1')}catch(e){}return} /* dopo l'ultima il gioco finisce: niente pulsante per ricominciare */
  await finitaVoce();inPremio=true;$('#avanti').classList.add('basso');$('#avanti').hidden=false}
 $('#avanti').onclick=()=>{$('#avanti').hidden=true;$('#avanti').classList.remove('basso','lato');
  if(!ac){ac=new AudioContext();presentazione();return}
@@ -274,23 +370,27 @@ $('#avanti').onclick=()=>{$('#avanti').hidden=true;$('#avanti').classList.remove
  if(n==SEZIONI[sez].length-1){sez?premio():presentaSfida(1);return}
  n++;carica(SEZIONI[sez][n]);occupato=false};
 carica(TUTORIAL);setTimeout(intro.prepara,200);
+/* il badge lo consegna Einstein (chiamata da ej.js del menu dopo la festa) */
+window.PREMIAZIONE=(badge,base)=>{zitto();$('#premio').style.display='none';intro.premiazione(badge,base,muto,suono);return true};
 let t0=performance.now();
 const ciclo=t=>{const dt=Math.min((t-t0)/1000,.05);t0=t;
  for(let k=anim.length-1;k>=0;k--){const a=anim[k],q=Math.min((performance.now()-a.t0)/a.durata,1);a.f(q);if(q==1){anim.splice(k,1);a.ok()}}
  for(let k=coriandoli.length-1;k>=0;k--){const c=coriandoli[k],v=c.userData.v;v[1]-=12*dt;c.position.x+=v[0]*dt;c.position.y+=v[1]*dt;c.position.z+=v[2]*dt;c.rotation.x+=dt*8;c.rotation.y+=dt*5;if(c.position.y<-1){S.remove(c);coriandoli.splice(k,1)}}
  /* luce solo sul passo obbligato: la biglia quando tutte le torri sono al loro posto */
  const pronta=liv&&!occupato&&pezzi.filter(p=>!p.userData.fissa&&p.userData.cella).length==liv.posti.length;
- anello.visible=pronta;if(pronta){anello.position.copy(biglia.position);anello.quaternion.copy(cam.quaternion);anello.scale.setScalar(1+Math.sin(t/180)*.12)}
+ anello.visible=pronta&&!(guida&&passoGuida!='g4');if(pronta){anello.position.copy(biglia.position);anello.quaternion.copy(cam.quaternion);anello.scale.setScalar(1+Math.sin(t/180)*.12)}
  for(const s of segni)if(s.userData.c){s.visible=!cella(...s.userData.c);s.scale.setScalar(1+Math.abs(Math.sin(t/260))*.45)}
- for(const p of pezzi)if(!p.userData.fissa&&!p.userData.cella&&p!==preso)p.position.y=Math.abs(Math.sin(t/260))*.25;
+ for(const p of pezzi)if(!p.userData.fissa&&!p.userData.cella&&p!==preso&&p!==portata)p.position.y=Math.abs(Math.sin(t/260))*.25;
  if(performance.now()<mostraGong){anello.visible=true;anello.position.set(gong.position.x,.85,gong.position.z);anello.quaternion.copy(cam.quaternion);anello.scale.setScalar(1.3+Math.sin(t/120)*.25);gong.userData.d.rotation.x=Math.sin(t/110)*.3}
- if(!occupato&&!preso&&!suggerendo&&!tutorial&&performance.now()-ultimo>7000)suggerisci();
+ if(!occupato&&!preso&&!suggerendo&&!tutorial&&!guida&&!aiuto&&performance.now()-ultimo>7000)suggerisci();
+ guidaOra();disegnaLuci();disegnaGesto();if(!tutorial)$('#rivedi').hidden=!ac||occupato;
   vivo(t);R.render(S,cam)};
 R.compileAsync(S,cam).finally(()=>R.setAnimationLoop(ciclo));
 /* pagina nascosta: il disegno si ferma */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)zitto();R.setAnimationLoop(document.hidden?null:ciclo);document.hidden?sfondo.pause():(ac&&!muto&&sfondo.play().catch(()=>{}))});
 window.prova={get stato(){return{sez,premio:$('#premio').style.display=='block',n,occupato,tutorial,avanti:!$('#avanti').hidden}},
  risolvi(){liv.posti.forEach(([i,j,h,d])=>{const p=pezzi.find(p=>!p.userData.fissa&&!p.userData.cella&&p.userData.h==h);metti(p,i,j);gira(p,d)})},
+ guida(){return{passo:passoGuida,forte}},fine(){sez=3;n=SEZIONI[3].length-1;premio()},
  sbaglia(){const [i,j,h]=liv.posti[0],p=pezzi.find(p=>!p.userData.fissa&&p.userData.h==h);metti(p,i,j);gira(p,(liv.posti[0][3]+2)%4)},
  dove(){return{biglia:schermo(biglia.position),pezzo:schermo((pezzi.find(p=>!p.userData.fissa&&!p.userData.cella)||biglia).position.clone().setY(.5)),posto:schermo(new T.Vector3(pos(...liv.posti[0])[0],0,pos(...liv.posti[0])[1]))}},rotola};
 </script>

@@ -28,7 +28,19 @@
   "Svegliamo il drago che dorme!": "torri-apre2b.mp3",
   "Stasera c'è la festa!": "torri-apre3a.mp3",
   "Le lanterne brillano tutte!": "torri-finita1.mp3",
-  "Hai vinto il badge delle torri!": "torri-badge.mp3"
+  "Hai vinto il badge delle torri!": "torri-badge.mp3",
+  "Guarda bene: ti insegno il gioco.": "torri-t1.mp3",
+  "La biglia va dove punta la freccia.": "torri-t3.mp3",
+  "Trascina la torre sul posto rosa.": "torri-t5.mp3",
+  "La biglia scende un gradino alla volta.": "torri-t8.mp3",
+  "Le torri già sul tavolo stanno ferme.": "torri-t9.mp3",
+  "La torre sbagliata torna giù: rimettila.": "torri-t12.mp3",
+  "Trascina il tavolo per guardare dietro.": "torri-t14.mp3",
+  "Il gong suona: hai vinto!": "torri-t16.mp3",
+  "Questo pulsante spegne musica e voci.": "torri-t18.mp3",
+  "Adesso prova tu!": "torri-t20.mp3",
+  "Prendi la torre che brilla.": "torri-g1.mp3",
+  "Tocca finché la freccia guarda il gong.": "torri-g3.mp3"
  },
  "kenji": {
   "Se la sai già, premi qui!": "torri-salta.mp3",
@@ -58,7 +70,19 @@
   "Facciamo partire i fuochi!": "torri-apre3b.mp3",
   "Una torre è di troppo!": "torri-extra.mp3",
   "Il drago si è svegliato!": "torri-finita2.mp3",
-  "Il villaggio è di nuovo acceso. Complimenti!": "torri-fine.mp3"
+  "Il villaggio è di nuovo acceso. Complimenti!": "torri-fine.mp3",
+  "La biglia parte dalla torre più alta.": "torri-t2.mp3",
+  "Il gong suona se colpito davanti.": "torri-t4.mp3",
+  "Tocca la torre: la freccia gira.": "torri-t6.mp3",
+  "Ogni tocco la gira ancora.": "torri-t7.mp3",
+  "Proviamo con la freccia sbagliata.": "torri-t10.mp3",
+  "Tocca la biglia e parte!": "torri-t11.mp3",
+  "Trascina fuori una torre per toglierla.": "torri-t13.mp3",
+  "Due tocchi veloci e torna dritto.": "torri-t15.mp3",
+  "Poi premi la freccia gialla.": "torri-t17.mp3",
+  "La mano ti fa rivedere tutto.": "torri-t19.mp3",
+  "Portala sul posto rosa.": "torri-g2.mp3",
+  "Adesso tocca la biglia!": "torri-g4.mp3"
  },
  "sensei": {
   "Bravo, piccolo Einstein San!": "torri-b1.mp3",
