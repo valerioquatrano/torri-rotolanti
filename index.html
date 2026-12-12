@@ -20,8 +20,7 @@ button{position:fixed;border:4px solid #2C2C2C;background:#f3dfb6;cursor:pointer
 #indica{position:fixed;right:170px;bottom:36px;pointer-events:none;animation:spinge .7s infinite alternate}
 @keyframes spinge{to{transform:translateX(16px)}}
 #muto,#avanti,#salta,#indica,#premio{z-index:2}
-#premio{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);display:none;animation:arriva .9s cubic-bezier(.3,1.6,.5,1)}
-@keyframes arriva{from{transform:translate(-50%,-50%) scale(0) rotate(-200deg)}}
+#premio{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);display:none}
 #rivedi{right:30px;top:104px;width:62px;height:62px;border-radius:14px;z-index:2}#rivedi[hidden],#fum[hidden]{display:none}
 .luce{position:fixed;left:0;top:0;border:5px solid #ffd21f;border-radius:34px;pointer-events:none;box-sizing:border-box;display:none;z-index:2;box-shadow:0 0 0 3px #2C2C2C55,0 0 18px 6px #fff2b0aa;animation:pulsa 1.4s infinite}
 .luce.forte{border-width:11px;box-shadow:0 0 0 5px #2C2C2C,0 0 24px 10px #ffd21f;animation:pulsa .55s infinite}
@@ -101,11 +100,7 @@ function punto(){const c=document.createElement('canvas');c.width=c.height=128;c
 const TUTORIAL={fisse:[[0,1,3,0]],posti:[[1,1,2,3],[1,2,1,0]],gong:[2,2],partenza:0,vassoio:[1,2]};
 const LIVELLI=[{"fisse":[[1,0,3,3],[1,1,2,3]],"posti":[[1,2,1,3]],"gong":[1,3],"vassoio":[1]},{"fisse":[[1,2,3,1],[1,1,2,0]],"posti":[[2,1,1,3]],"gong":[2,2],"vassoio":[1]},{"fisse":[[2,3,4,1],[2,2,3,1],[2,1,2,0]],"posti":[[3,1,1,3]],"gong":[3,2],"vassoio":[1]}];
 const SFIDE=[[{"fisse":[[0,1,4,3],[0,2,3,0]],"posti":[[1,2,2,0],[2,2,1,0]],"gong":[3,2],"vassoio":[1,2]},{"fisse":[[1,3,4,2],[0,2,2,1]],"posti":[[0,3,3,1],[0,1,1,0]],"gong":[1,1],"vassoio":[1,3]},{"fisse":[[2,3,5,2],[1,1,2,1],[1,0,1,2]],"posti":[[1,3,4,1],[1,2,3,1]],"gong":[0,0],"vassoio":[3,4]},{"fisse":[[2,2,5,3],[2,3,4,2],[0,3,2,1]],"posti":[[1,3,3,2],[0,2,1,0]],"gong":[1,2],"vassoio":[3,1]},{"fisse":[[2,0,5,0],[3,0,4,3],[2,2,1,0]],"posti":[[3,1,3,2],[2,1,2,3]],"gong":[3,2],"vassoio":[3,2]}],[{"fisse":[[3,0,5,2],[0,1,1,0]],"posti":[[2,0,4,2],[1,0,3,2],[0,0,2,3]],"gong":[1,1],"vassoio":[3,2,4]},{"fisse":[[1,0,5,0],[0,1,1,1]],"posti":[[2,0,4,3],[2,1,3,2],[1,1,2,2]],"gong":[0,0],"vassoio":[4,3,2]},{"fisse":[[3,3,6,2],[2,3,5,2],[1,0,1,2]],"posti":[[1,3,4,1],[1,2,3,1],[1,1,2,1]],"gong":[0,0],"vassoio":[3,4,2]},{"fisse":[[0,1,6,1],[0,0,5,0],[2,2,1,1]],"posti":[[1,0,4,3],[1,1,3,3],[1,2,2,0]],"gong":[2,1],"vassoio":[2,4,3]},{"fisse":[[0,3,6,0],[1,2,4,0],[3,1,1,3]],"posti":[[1,3,5,1],[2,2,3,1],[2,1,2,0]],"gong":[3,2],"vassoio":[5,2,3]}],[{"fisse":[[1,0,5,3]],"posti":[[1,1,4,0],[2,1,3,0],[3,1,2,1],[3,0,1,2]],"gong":[2,0],"vassoio":[4,2,1,3]},{"fisse":[[1,0,5,2]],"posti":[[0,0,4,3],[0,1,3,0],[1,1,2,0],[2,1,1,1]],"gong":[2,0],"vassoio":[6,1,4,2,3]},{"fisse":[[3,0,6,3],[0,1,2,1]],"posti":[[3,1,5,2],[2,1,4,2],[1,1,3,2],[0,0,1,0]],"gong":[1,0],"vassoio":[5,4,1,3]},{"fisse":[[2,2,6,0],[1,3,2,1]],"posti":[[3,2,5,3],[3,3,4,2],[2,3,3,2],[1,2,1,2]],"gong":[0,2],"vassoio":[1,4,5,3]},{"fisse":[[2,0,6,0]],"posti":[[3,0,5,3],[3,1,4,2],[2,1,3,2],[1,1,2,1],[1,0,1,2]],"gong":[0,0],"vassoio":[5,3,4,2,1]}]];
-/* il gong non sta mai davanti a un posto rosa: il quadro si gira sul tavolo (stesso enigma, altra direzione) */
-const davanti=l=>l.posti.some(([i,j])=>l.gong[0]==i&&l.gong[1]==j+1);
-const girato=l=>{const c=([i,j,h,d])=>[3-j,i,h,(d+3)%4];return{...l,fisse:l.fisse.map(c),posti:l.posti.map(c),gong:[3-l.gong[1],l.gong[0]]}};
-const libero_=l=>{let q=l;for(let k=0;k<4&&davanti(q);k++)q=girato(q);return q};
-const SEZIONI=[LIVELLI,...SFIDE].map(s=>s.map(libero_));
+const SEZIONI=[LIVELLI,...SFIDE];
 /* la prima dimostrazione è corta: una torre, un errore, un tocco, vittoria (il resto si impara giocando o con la mano) */
 const BREVE={fisse:[[0,2,2,0]],posti:[[1,2,1,1]],gong:[1,1],partenza:0,vassoio:[1]};
 let versoGong=1,sez=0,inPremio=false; /* sez 0 = palestra (sfondo blu), 1-3 = le sfide */
@@ -133,7 +128,7 @@ const anim=[];const vai=(durata,f)=>new Promise(ok=>anim.push({t0:performance.no
 const attesa=ms=>vai(ms,()=>{});
 const volo=(a,b,ms,alto=0)=>vai(ms,k=>{biglia.position.lerpVectors(a,b,k);biglia.position.y+=Math.sin(k*Math.PI)*alto;biglia.rotation.z=-k*6.28*Math.sign(b.x-a.x||1)});
 function rosso(i,j){const t=tratteggio('#d62828'),[x,z]=i<0||i>3||j<0||j>3?[(i-1.5)*P,(j-1.5)*P]:pos(i,j);t.position.set(x,.1,z);segni.push(t)}
-const coriandoli=[];const cq=new T.BoxGeometry(.2,.2,.04),cm=['#e2463c','#ffc300','#3fa9e0','#6dbb45','#a763c4'].map(c=>new T.MeshBasicMaterial({color:c}));
+const coriandoli=[];const cq=new T.BoxGeometry(.13,.13,.03),cm=['#e2463c','#ffc300','#3fa9e0','#6dbb45','#a763c4'].map(c=>new T.MeshBasicMaterial({color:c}));
 function festa(quanti,da){for(let k=0;k<quanti;k++){const m=new T.Mesh(cq,cm[k%5]);m.position.copy(da);m.userData.v=[(Math.random()-.5)*7,4+Math.random()*6,(Math.random()-.5)*7];S.add(m);coriandoli.push(m)}}
 async function rotola(){occupato=true;anello.visible=false;let p=pezzi[liv.partenza||0];
  for(let passi=0;passi<8;passi++){
@@ -147,12 +142,11 @@ async function rotola(){occupato=true;anello.visible=false;let p=pezzi[liv.parte
    errore='alto1';rosso(a,b);await volo(bordo,new T.Vector3(g.x+dx*3,.36,g.z+dz*3),800,2.5);return sbagliato('boom2')}
   const q=a>=0&&a<4&&b>=0&&b<4?cella(a,b):null;
   if(q&&q.userData.h==h-1){await volo(bordo,cima(q),330,.25);p=q;continue}
-  if(!q){errore=unaDi('vuoto1','vuoto2');rosso(a,b);await volo(bordo,new T.Vector3((a-1.5)*P+dx*.55,.36,(b-1.5)*P+dz*.55),550,.5);biglia.scale.set(1.35,.55,1.35);return sbagliato('boom1')}
+  if(!q){errore=unaDi('vuoto1','vuoto2');rosso(a,b);await volo(bordo,new T.Vector3((a-1.5)*P,.36,(b-1.5)*P),550,.5);biglia.scale.set(1.35,.55,1.35);return sbagliato('boom1')}
   errore=q.userData.h>=h?unaDi('su1','su2'):'salto1';rosso(a,b);const [qx,qz]=pos(a,b),muro=new T.Vector3(qx-dx*.8,Math.min(bordo.y,q.userData.h*H),qz-dz*.8);
-  await volo(bordo,muro,250);await volo(muro,cima(pezzi[liv.partenza||0]),650,1.2);return sbagliato('boom3')}
+  await volo(bordo,muro,250);await volo(muro,new T.Vector3(da.x,da.y,da.z),600,1);return sbagliato('boom3')}
 }
-function botto(){const col=['#fff7e3','#ffc300','#8a5a30'].map(c=>new T.MeshBasicMaterial({color:c}));for(let k=0;k<36;k++){const m=new T.Mesh(cq,col[k%3]),a=Math.random()*6.3,v=1+Math.random()*4;m.scale.setScalar(1.6);m.position.copy(biglia.position);m.userData.v=[Math.cos(a)*v,1+Math.random()*5,Math.sin(a)*v];S.add(m);coriandoli.push(m)}}
-async function sbagliato(n){botto();if(tutorial)errore=liv===TUTORIAL?'su2':'vuoto1';maestroFa('no');suono(n,.6);aiuto=pezzi.find(p=>!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir))||null;const frase=errore;setTimeout(()=>appena(frase),450);nota(320,.7,'sawtooth',.12,70);await attesa(2200);ultimo=performance.now()-3000;
+async function sbagliato(n){if(tutorial)errore=liv===TUTORIAL?'su2':'vuoto1';maestroFa('no');suono(n,.6);aiuto=pezzi.find(p=>!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir))||null;const frase=errore;setTimeout(()=>appena(frase),450);nota(320,.7,'sawtooth',.12,70);await attesa(2200);ultimo=performance.now()-3000;
  for(const s of segni.splice(liv.posti.length*2))S.remove(s);
  for(const p of pezzi)if(!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir)){aCasa(p);gira(p,0)}
  biglia.scale.set(1,1,1);biglia.position.copy(cima(pezzi[liv.partenza||0]));if(guida)aiuto=null;occupato=false;if(aiuto&&!tutorial)appena('t12')}
@@ -278,7 +272,7 @@ function guidaOra(){forte=false;meta=null;
 let saltata=false;
 const saltaSu=(v,senzaFreccia)=>{$('#salta').hidden=!v;$('#indica').toggleAttribute('hidden',!v||!!senzaFreccia)}; /* gli SVG non hanno .hidden */
 $('#salta').onclick=()=>{saltata=true;saltaSu(false);zitto()};
-const STORIA=[['volo','s1'],['volo','salta'],['paese','s2'],['buio','s3'],['tu','s5'],['maestri','i1'],['maestri','i2'],['gravita','l1'],['gradini','l4']];
+const STORIA=[['volo','s1'],['volo','salta'],['paese','s2'],['buio','s3'],['buio','s4'],['tu','s5'],['maestri','i1'],['maestri','i2'],['gravita','l1'],['discesa','l2'],['salita','l3'],['gradini','l4'],['suono','l5'],['maestri','i10']];
 async function presentazione(){occupato=true;tutorial=true;saltata=false;zitto();musica.pause();sfondo=tema;tema.currentTime=0;tema.volume=.45;if(!muto)tema.play().catch(()=>{});
  intro.chi(()=>parlante);intro.scena('volo');saltaSu(true);await attesa(1800);
  for(const [sc,id] of STORIA){if(saltata)break;intro.scena(sc);await attesa(450);if(saltata)break;await parla(id);if(!saltata)await attesa(sc=='buio'?900:500)}

@@ -49,7 +49,7 @@ function senpai(chi,a,b,s,t,parla){const k=chi=='kenji';g.save();g.translate(a,b
  const occhio=t%3300<130?3:14;for(const e of[-40,40]){tondo(g,e,-160,12,occhio,'#222');g.strokeStyle=k?'#222':'#fff';g.lineWidth=13;g.beginPath();g.moveTo(e-26,-195+(e<0?5:-5));g.lineTo(e+26,-195+(e<0?-5:5));g.stroke();if(k){g.strokeStyle='#222';g.lineWidth=6;g.beginPath();g.arc(e,-160,30,0,7);g.stroke()}}
  tondo(g,0,-128,20,17,'#e3a982');if(!k)poli(g,[[-66,-92],[66,-92],[18,70],[0,92],[-18,70]],'#fbfaf5');
  tondo(g,0,-72,26,parla?8+Math.abs(Math.sin(t/75))*24:7,'#7a2a2a');for(const e of[-1,1]){g.strokeStyle=k?'#222':'#fbfaf5';g.lineWidth=k?12:20;g.lineCap='round';g.beginPath();g.moveTo(e*8,-102);g.quadraticCurveTo(e*55,-100,e*(k?62:92),k?-78:-40);g.stroke()}g.restore()}
-function eroe(a,b,t){const v=Math.sin(t/400)*7;poli(g,[[a-34,b],[a-20,b-105],[a+20,b-105],[a+34,b]],'#3b3f6e');poli(g,[[a-46,b-100],[a-26,b-205],[a+26,b-205],[a+46,b-100]],'#e07a2f');poli(g,[[a+20,b-195],[a+78+v,b-165],[a+66+v,b-140],[a+24,b-165]],'#c9322b');tondo(g,a,b-240,46,48,'#2c1a12');for(const e of[-1,1])tondo(g,a+e*44,b-232,10,14,'#f0c29a');g.strokeStyle='#6a4020';g.lineWidth=11;g.beginPath();g.moveTo(a-62,b);g.lineTo(a-54,b-290);g.stroke();g.strokeStyle='#e07a2f';g.lineWidth=22;g.lineCap='round';g.beginPath();g.moveTo(a-30,b-185);g.lineTo(a-57,b-150);g.stroke();tondo(g,a-57,b-148,17,17,'#f0c29a')}
+function eroe(a,b,t){const v=Math.sin(t/400)*7;poli(g,[[a-34,b],[a-20,b-105],[a+20,b-105],[a+34,b]],'#3b3f6e');poli(g,[[a-46,b-100],[a-26,b-205],[a+26,b-205],[a+46,b-100]],'#e07a2f');poli(g,[[a+20,b-195],[a+78+v,b-165],[a+66+v,b-140],[a+24,b-165]],'#c9322b');tondo(g,a,b-240,46,48,'#2c1a12');for(const e of[-1,1])tondo(g,a+e*44,b-232,10,14,'#f0c29a');g.strokeStyle='#6a4020';g.lineWidth=11;g.beginPath();g.moveTo(a-62,b);g.lineTo(a-54,b-290);g.stroke()}
 /* ogni scena: f(t = ms dall'inizio della scena, ora, chi parla) */
 const SCENE={
  volo(t,ora){const k=Math.min(t/9000,1);g.save();g.translate(W/2,H/2);g.scale(1.28-k*.2,1.28-k*.2);g.translate(-W/2,-H/2+60-k*70);g.drawImage(tela_('cielo'),0,0);g.restore();for(let i=0;i<7;i++)nuvola(((i*310+ora*(.02+i%3*.012))%2100)-250,90+i*131%700,110+i%3*60,.5)},
@@ -94,8 +94,7 @@ for(const s of[1,2,3]){
 }
 SCENE.premio1=(t,ora)=>{g.drawImage(tela_('bambu'),0,0);g.fillStyle=`rgba(20,20,60,${.45*Math.max(0,1-t/3500)+.15})`;g.fillRect(0,0,W,H);for(let i=0;i<5;i++)lanternona(240+i*280,300+(i%2)*70,3,t>500+i*520,ora);for(let i=0;i<40;i++)tondo(g,(i*173)%1600,900-(i*61+ora*.1)%900,5,5,'#ffe9a0')};
 SCENE.premio2=(t,ora)=>{g.drawImage(tela_('neve'),0,0);const sv=t>1600,v=t>2600,k=Math.max(0,(t-2600)/1000);if(!v)drago(950,640,ora,sv,false);else drago(950+Math.sin(k*1.3)*520,640-Math.min(k/1.2,1)*330+Math.sin(k*2.6)*90,ora,true,true);for(let i=0;i<50;i++)tondo(g,(i*131+ora*.03)%1600,(i*197+ora*(.08+i%3*.03))%900,5,5,'#fff')};
-SCENE.premio3=(t,ora)=>{g.drawImage(tela_('festa'),0,0);fuochi(ora,t<1500?3:7);g.fillStyle='#b9874f';g.fillRect(0,820,W,80);g.fillStyle='#2C2C2C';g.fillRect(0,816,W,8);for(let x=0;x<W;x+=46){g.fillStyle='#0000001a';g.fillRect(x,826,14,74)}
- [['taro',300,0],['kenji',1300,1.6]].forEach(([chi,a,k])=>{const su=Math.abs(Math.sin(ora/260+k))*34;tondo(g,a,842,190-su,22,'#00000055');senpai(chi,a,842-247-su,.95,ora,false)})};
+SCENE.premio3=(t,ora)=>{g.drawImage(tela_('festa'),0,0);fuochi(ora,t<1500?3:7)};
 /* ---------- la piccola lezione di gravità dopo ogni livello (Valerio 11/12/2026: «il bambino deve avere l'impressione di studiare anche se si diverte») ---------- */
 const riga=(a,b,A,B,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(a,b);g.lineTo(A,B);g.stroke()};
 const rett=(a,b,l,h,col)=>{g.fillStyle=col;g.fillRect(a,b,l,h)};
@@ -126,10 +125,10 @@ const LEZIONI=[
  f=>{cielonero();terra(640,485,150);g.strokeStyle='#ffffff66';g.lineWidth=5;g.beginPath();g.arc(640,485,270,0,7);g.stroke();const an=f*Math.PI*2,x=640+Math.cos(an)*270,y=485+Math.sin(an)*270;luna(x,y,58);freccia(x-Math.cos(an)*68,y-Math.sin(an)*68,x-Math.cos(an)*130,y-Math.sin(an)*130)},
  f=>{cielonero();rett(330,270,630,430,'#c9d2e3');tondo(g,820,420,80,80,'#161b40');terra(830,460,42);g.save();g.translate(540,470+Math.sin(f*Math.PI*2)*40);g.rotate(Math.sin(f*Math.PI*2)*.5+.3);tondo(g,0,-95,66,66,'#fff');bimbo(0,90,.95);g.restore();tondo(g,720+Math.cos(f*6)*30,330+Math.sin(f*6)*22,26,26,'#e2463c')}
 ];
-LEZIONI.forEach((d,k)=>SCENE['lez'+(k+1)]=(t,ora,chi)=>{scheda(chi,ora);const f=(t%2600)/2600;d(f);const velo=Math.max(0,1-Math.min(f,1-f)/.14);if(velo){g.globalAlpha=velo;g.drawImage(tela_('pergamena'),75,75,1085,750,75,75,1085,750);g.globalAlpha=1}const l=g.createRadialGradient(1330,200,10,1330,200,110);l.addColorStop(0,'#fff3b0');l.addColorStop(1,'#fff3b000');tondo(g,1330,200,110,110,l);tondo(g,1330,190,52,56,'#ffc300');rett(1306,240,48,34,'#6b6b73');riga(1312,185,1330,215,'#8a5a30',7);riga(1348,185,1330,215,'#8a5a30',7)});
+LEZIONI.forEach((d,k)=>SCENE['lez'+(k+1)]=(t,ora,chi)=>{scheda(chi,ora);d((t%2600)/2600);const l=g.createRadialGradient(1330,200,10,1330,200,110);l.addColorStop(0,'#fff3b0');l.addColorStop(1,'#fff3b000');tondo(g,1330,200,110,110,l);tondo(g,1330,190,52,56,'#ffc300');rett(1306,240,48,34,'#6b6b73');riga(1312,185,1330,215,'#8a5a30',7);riga(1348,185,1330,215,'#8a5a30',7)});
 export const quadro=n=>tela_(n);
 let nome='volo',da=0,vecchia=null,cambio=0,gira=false,chiParla=()=>null;
-function disegna(ora){if(!gira)return;SCENE[nome](Math.max(0,ora-da),ora,chiParla());const k=(ora-cambio)/700;if(vecchia&&k<1){g.globalAlpha=1-k;g.drawImage(vecchia,0,0);g.globalAlpha=1}requestAnimationFrame(disegna)}
+function disegna(ora){if(!gira)return;SCENE[nome](ora-da,ora,chiParla());const k=(ora-cambio)/700;if(vecchia&&k<1){g.globalAlpha=1-k;g.drawImage(vecchia,0,0);g.globalAlpha=1}requestAnimationFrame(disegna)}
 export function scena(n){if(!gira){gira=true;c.hidden=false;nome=n;da=performance.now();requestAnimationFrame(disegna);return}if(n==nome)return;vecchia=vecchia||document.createElement('canvas');vecchia.width=W;vecchia.height=H;vecchia.getContext('2d').drawImage(c,0,0);nome=n;da=cambio=performance.now()}
 export function via(){gira=false;c.hidden=true;vecchia=null}
 export function chi(f){chiParla=f}
