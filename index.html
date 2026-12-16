@@ -150,7 +150,12 @@ async function sbagliato(n){if(tutorial)errore=liv===TUTORIAL?'su2':'vuoto1';mae
  for(const s of segni.splice(liv.posti.length*2))S.remove(s);
  for(const p of pezzi)if(!p.userData.fissa&&p.userData.cella&&!liv.posti.some(([i,j,h,d])=>i==p.userData.cella[0]&&j==p.userData.cella[1]&&h==p.userData.h&&d==p.userData.dir)){aCasa(p);gira(p,0)}
  biglia.scale.set(1,1,1);biglia.position.copy(cima(pezzi[liv.partenza||0]));if(guida)aiuto=null;occupato=false;if(aiuto&&!tutorial)appena('t12')}
-async function vittoria(g){aiuto=null;suono('gong',.9);maestroFa('salta');/* niente bambini che applaudono: la terza voce dice «bravo», poi il senpai spiega (Valerio 11/12/2026) */const prova_=tutorial,detto=prova_?null:unaDi('b1','b2','b3');setTimeout(()=>prova_?spiega('t16'):appena(detto),700);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>2)suono('boom1',.5);
+function segnaPunto(s,k){try{localStorage.setItem('torri-liv',s+':'+k)}catch(e){}}
+function punto_salvato(){try{const [s,k]=(localStorage.getItem('torri-liv')||'').split(':').map(Number);return SEZIONI[s]&&SEZIONI[s][k]&&(s||k)?[s,k]:null}catch(e){return null}}
+/* si riparte dal livello dove si era: niente storia né dimostrazione una seconda volta */
+function riprendi([s,k]){zitto();tutorial=false;guida=false;saltaSu(false);intro.via();tema.pause();sfondo=musica;if(!muto)musica.play().catch(()=>{});
+ if(k==0){presentaSfida(s);return}sez=s;n=k;ambiente(s);carica(SEZIONI[s][k]);occupato=false}
+async function vittoria(g){if(!tutorial&&n>=0){if(n<SEZIONI[sez].length-1)segnaPunto(sez,n+1);else if(sez<3)segnaPunto(sez+1,0)}aiuto=null;suono('gong',.9);maestroFa('salta');/* niente bambini che applaudono: la terza voce dice «bravo», poi il senpai spiega (Valerio 11/12/2026) */const prova_=tutorial,detto=prova_?null:unaDi('b1','b2','b3');setTimeout(()=>prova_?spiega('t16'):appena(detto),700);const forza=tutorial?1:n+1;festa(50*forza,g.clone().setY(1.6));if(forza>2)suono('boom1',.5);
  const base=pezzi.map(p=>p.position.y);
  await vai(2200+forza*300,k=>{gong.userData.d.rotation.x=Math.sin(k*40)*.5*(1-k);biglia.position.y=g.y+Math.abs(Math.sin(k*12))*(.5+forza*.2);biglia.rotation.y=k*12*forza;
   if(forza>1)pezzi.forEach((p,i)=>{if(p.userData.cella)p.position.y=base[i]+Math.abs(Math.sin(k*14+i))*.35*(forza-1)*(1-k)})});
@@ -355,10 +360,10 @@ async function presentaSfida(s){occupato=true;saltata=false;intro.chi(()=>parlan
  saltaSu(false);intro.via();sez=s;n=0;ambiente(s);carica(SEZIONI[s][0]);occupato=false}
 async function premio(){occupato=true;aiuto=null;guida=false;luci=[];turno++;intro.chi(()=>parlante);intro.scena('premio'+sez);suono(sez==3?'boom1':'gong',.8);setTimeout(()=>suono(sez==3?'boom2':'piattini',.6),1800);await finitaVoce();
  appena(unaDi('b1','b2','b3'),...[[],['finita1'],['finita2'],window.EJ?['fine']:['fine','badge']][sez]); /* con il menu il badge lo annuncia la premiazione */
- await attesa(3500);if(sez==3){$('#premio').style.display='block';setTimeout(()=>suono('boom3',.5),1500);await attesa(1500);await finitaVoce();try{localStorage.setItem('torri-finita','1')}catch(e){}return} /* dopo l'ultima il gioco finisce: niente pulsante per ricominciare */
+ await attesa(3500);if(sez==3){$('#premio').style.display='block';setTimeout(()=>suono('boom3',.5),1500);await attesa(1500);await finitaVoce();try{localStorage.setItem('torri-finita','1');localStorage.removeItem('torri-liv')}catch(e){}return} /* dopo l'ultima il gioco finisce: niente pulsante per ricominciare */
  await finitaVoce();inPremio=true;$('#avanti').classList.add('basso');$('#avanti').hidden=false}
 $('#avanti').onclick=()=>{$('#avanti').hidden=true;$('#avanti').classList.remove('basso','lato');
- if(!ac){ac=new AudioContext();presentazione();return}
+ if(!ac){ac=new AudioContext();const p=punto_salvato();if(p)riprendi(p);else presentazione();return}
  if(inPremio){inPremio=false;presentaSfida(sez+1);return}
  intro.via();
  if(n==SEZIONI[sez].length-1){sez?premio():presentaSfida(1);return}
